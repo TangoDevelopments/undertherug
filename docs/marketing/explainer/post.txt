@@ -1,0 +1,8 @@
+Paste any Solana wallet: a KOL, a caller, anyone you copy.
+
+See the wallets strongly linked to it on-chain, each with its transactions. Get alerts when they move together.
+
+Every KOL report, free:
+https://undertherug.io/kols?src=x
+
+Evidence, not proof of ownership. Not financial advice.

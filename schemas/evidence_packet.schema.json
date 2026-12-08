@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "undertherug/evidence_packet.schema.json",
+  "title": "EvidencePacket",
+  "description": "Structured facts produced by scripts (undertherug/score.py). The only input the AI judge sees. Every link carries the signature behind it; null means 'not measured', not 'no'.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["target", "candidate", "candidate_profile", "links", "script_score"],
+  "properties": {
+    "target": {"type": "string"},
+    "candidate": {"type": "string"},
+    "candidate_profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tx_count", "unique_counterparties"],
+      "properties": {
+        "age_days": {"type": ["number", "null"]},
+        "tx_count": {"type": ["integer", "null"]},
+        "history_complete": {"type": ["boolean", "null"]},
+        "unique_counterparties": {"type": ["integer", "null"], "description": "distinct non-trade counterparties in the fetched history"},
+        "trade_count": {"type": ["integer", "null"]},
+        "top_programs": {"type": "array", "items": {"type": "string"}},
+        "median_hold_minutes": {"type": ["number", "null"]},
+        "sol_balance": {"type": ["number", "null"]},
+        "hub_label": {"type": ["string", "null"]},
+        "activity": {"enum": ["active", "holding", "dormant", "empty", "pass-through", "unknown", null],
+                     "description": "what the wallet is doing now (facts; not part of the link score)"},
+        "days_since_last_activity": {"type": ["number", "null"]},
+        "recent_trades": {"type": ["integer", "null"], "description": "trades in the last activity.active_days"},
+        "balance_usd": {"type": ["number", "null"]}
+      }
+    },
+    "links": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["type", "sig", "ts", "from", "to"],
+        "properties": {
+          "type": {"enum": ["funded_by_target", "funded_target", "sibling_via_parent", "grandchild_via_child", "grandparent",
+                            "direct_transfer", "token_transfer", "shared_sweep", "shared_deposit", "same_slot_buy", "fingerprint",
+                            "co_trade", "distribution"]},
+          "co_recipients": {"type": "array", "items": {"type": "string"},
+                            "description": "distribution: other wallets the target sent the same token to in that batch"},
+          "target_sig": {"type": "string", "description": "co_trade: the target's matching trade"},
+          "side": {"enum": ["buy", "sell"]},
+          "seconds_delta": {"type": "integer", "description": "co_trade: candidate time minus target time"},
+          "sig": {"type": "string"},
+          "ts": {"type": "string", "description": "ISO-8601 UTC"},
+          "from": {"type": "string"},
+          "to": {"type": "string"},
+          "sol": {"type": "number"},
+          "token": {"type": "string", "description": "mint address"},
+          "amount": {"type": "number"},
+          "via": {"type": "string", "description": "intermediate wallet for two-hop funding"},
+          "destination": {"type": "string", "description": "shared destination (shared_sweep / shared_deposit)"},
+          "slot_delta": {"type": "integer"},
+          "child_fresh": {"type": ["boolean", "null"]},
+          "minutes_to_first_swap": {"type": ["number", "null"]}
+        }
+      }
+    },
+    "service_accounts": {
+      "type": "array",
+      "description": "Deposit addresses (service holds the key) that both the target and the candidate paid into.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["address", "reason"],
+        "properties": {
+          "address": {"type": "string"},
+          "reason": {"enum": ["collector_pays_fees", "known_hub", "degree_cap", "fan_in"]},
+          "collector_label": {"type": ["string", "null"]},
+          "target_deposits": {"type": "integer"}
+        }
+      }
+    },
+    "family_scores": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "funding": {"type": "number"},
+        "direct_transfer": {"type": "number"},
+        "shared_sweep": {"type": "number"},
+        "co_trading": {"type": "number"},
+        "distribution": {"type": "number"}
+      }
+    },
+    "script_score": {"type": "number", "minimum": 0, "maximum": 100}
+  }
+}

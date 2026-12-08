@@ -1,0 +1,46 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face { font-family: "Cabinet Grotesk"; src: url("CabinetGrotesk-Variable.woff2"); font-weight: 100 900; }
+@font-face { font-family: "Satoshi"; src: url("Satoshi-Variable.woff2"); font-weight: 300 900; }
+* { box-sizing: border-box; margin: 0; }
+html, body { width: 1600px; height: 900px; overflow: hidden; }
+body { background: radial-gradient(1100px 700px at 78% 45%, #1f1233 0%, #0b0a10 55%, #07080a 100%); color: #eeeff1;
+  font-family: "Satoshi", system-ui, sans-serif; padding: 72px 88px; position: relative; }
+.brand { display: flex; align-items: center; gap: 12px; font: 800 30px "Cabinet Grotesk"; letter-spacing: -.5px; }
+.brand i { font-style: normal; color: #9945ff; }
+.tag { position: absolute; top: 84px; right: 88px; font: 700 18px ui-monospace, Menlo, monospace; letter-spacing: 3px;
+  color: #b98bff; text-transform: uppercase; }
+h1 { font: 800 76px/1.02 "Cabinet Grotesk"; letter-spacing: -2px; margin-top: 52px; max-width: 1200px; }
+h1 em { font-style: normal; color: #9945ff; }
+.sub { font-size: 28px; color: #b7bbc4; margin-top: 18px; max-width: 1100px; line-height: 1.35; }
+.foot { position: absolute; bottom: 60px; left: 88px; right: 88px; display: flex; justify-content: space-between;
+  font: 600 18px ui-monospace, Menlo, monospace; letter-spacing: 3px; color: #828793; }
+.panel { background: rgba(22, 25, 32, .78); border: 1px solid rgba(255,255,255,.1); border-radius: 22px; }
+.mono { font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+.purple { color: #9945ff; } .sand { color: #d8b47a; } .ok { color: #3ccf8e; } .muted { color: #828793; }
+
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 60px; }
+.c { padding: 34px 40px; } .c .k { font: 700 20px ui-monospace, Menlo, monospace; letter-spacing: 3px; margin-bottom: 18px; }
+.c.hi { border-color: rgba(153,69,255,.55); box-shadow: 0 0 80px rgba(153,69,255,.18); }
+.c p { font-size: 28px; color: #b7bbc4; line-height: 1.35; margin-top: 18px; } .big { font: 800 40px "Cabinet Grotesk"; }
+</style></head><body>
+<div class="brand"><svg viewBox="0 0 32 32" width="40" height="40"><mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="32" height="32"><rect width="32" height="32" fill="#fff"/><g fill="#000"><circle cx="12" cy="14.6" r="3.3"/><path d="M8.9 13C7.7 11.2 7.8 9.2 8.7 8C9.5 9.8 10.4 11 11.4 11.5Z"/><path d="M15.1 13C16.3 11.2 16.2 9.2 15.3 8C14.5 9.8 13.6 11 12.6 11.5Z"/><path d="M5.5 23.5C5.5 20.2 8.5 19.2 12 19.2S18.5 20.2 18.5 23.5Z"/></g></mask><path fill="#eeeff1" d="M5 7H21L30 16V22A3 3 0 0 1 27 25H5A3 3 0 0 1 2 22V10A3 3 0 0 1 5 7Z" mask="url(#m)"/><path d="M21 7L30 16H21Z" fill="#9945ff"/></svg><span>under<i>the</i>rug</span></div><div class="tag">Build log #3</div>
+<h1>One-way funding is everywhere.<br><em>Both ways isn't.</em></h1>
+<div class="two">
+  <div class="panel c"><div class="k muted">ONE WAY</div>
+    <svg viewBox="0 0 520 170" width="520" height="170"><circle cx="80" cy="85" r="50" fill="#1c1f27" stroke="#555a64" stroke-width="3"/>
+      <circle cx="440" cy="85" r="50" fill="#1c1f27" stroke="#555a64" stroke-width="3"/>
+      <line x1="140" y1="85" x2="372" y2="85" stroke="#828793" stroke-width="4"/><path d="M372 72 L398 85 L372 98Z" fill="#828793"/>
+      <text x="80" y="94" fill="#eeeff1" font-size="26" text-anchor="middle" font-family="Satoshi">Trader</text>
+      <text x="440" y="94" fill="#eeeff1" font-size="26" text-anchor="middle" font-family="Satoshi">Wallet</text>
+      <text x="260" y="66" fill="#828793" font-size="22" text-anchor="middle" font-family="Menlo">SOL, once</text></svg>
+    <p>Hundreds of wallets got SOL from a trader once. On its own, it says little.</p></div>
+  <div class="panel c hi"><div class="k purple">BOTH WAYS</div>
+    <svg viewBox="0 0 520 170" width="520" height="170"><circle cx="80" cy="85" r="50" fill="#2a1747" stroke="#9945ff" stroke-width="3"/>
+      <circle cx="440" cy="85" r="50" fill="#2a1747" stroke="#9945ff" stroke-width="3"/>
+      <line x1="140" y1="66" x2="372" y2="66" stroke="#9945ff" stroke-width="4"/><path d="M372 53 L398 66 L372 79Z" fill="#9945ff"/>
+      <line x1="148" y1="106" x2="380" y2="106" stroke="#d8b47a" stroke-width="4"/><path d="M148 93 L122 106 L148 119Z" fill="#d8b47a"/>
+      <text x="80" y="94" fill="#eeeff1" font-size="26" text-anchor="middle" font-family="Satoshi">Trader</text>
+      <text x="440" y="94" fill="#eeeff1" font-size="26" text-anchor="middle" font-family="Satoshi">Wallet</text></svg>
+    <p><b class="big">69 of 69</b> wallets we checked with money going both ways were linked.</p></div>
+</div>
+<div class="foot"><span>UNDERTHERUG.IO</span><span>EVIDENCE, NOT PROOF OF OWNERSHIP</span></div></body></html>

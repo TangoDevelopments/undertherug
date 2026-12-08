@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Direction C: Exposé</title>
+<style>
+@font-face { font-family: "Cabinet Grotesk"; src: url("../../../undertherug/static/fonts/CabinetGrotesk-Variable.woff2") format("woff2"); font-weight: 100 900; }
+@font-face { font-family: "Satoshi"; src: url("../../../undertherug/static/fonts/Satoshi-Variable.woff2") format("woff2"); font-weight: 300 900; }
+:root { --paper: #f2eee5; --paper-2: #e8e2d4; --ink: #121110; --ink-2: #3b3833; --muted: #7a746a; --rule: #121110;
+  --purple: #9945ff; --marker: rgba(153,69,255,.32); --sand: #c99a52; --sandmark: rgba(216,180,122,.6);
+  --display: "Cabinet Grotesk", system-ui, sans-serif; --serif: ui-serif, "New York", Georgia, serif; --sans: "Satoshi", system-ui, sans-serif; --mono: ui-monospace, "SF Mono", Menlo, monospace; }
+* { box-sizing: border-box; } body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.55 var(--sans); }
+.wrap { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
+.mast { display: flex; align-items: end; gap: 24px; padding: 22px 0 12px; border-bottom: 3px solid var(--rule); }
+.logo { font: 900 34px/1 var(--display); letter-spacing: -.04em; } .logo em { font-style: normal; color: var(--purple); }
+.mast .d { font: 600 11px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.mast .r { margin-left: auto; display: flex; gap: 20px; align-items: center; font-weight: 600; font-size: 14.5px; }
+.btn { font: 700 14.5px var(--sans); background: var(--ink); color: var(--paper); padding: 12px 18px; display: inline-block; }
+.btn.o { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+.pill { font-weight: 800; border-bottom: 3px solid var(--purple); }
+.ticker { border-bottom: 1px solid var(--rule); overflow: hidden; white-space: nowrap; font: 600 12.5px var(--mono); padding: 8px 0; }
+.ticker div { display: inline-block; animation: tick 40s linear infinite; } .ticker span { margin-right: 46px; } .ticker b { color: var(--purple); }
+@keyframes tick { to { transform: translateX(-50%); } }
+.front { display: grid; grid-template-columns: 1.35fr 1fr; gap: 0; border-bottom: 1px solid var(--rule); }
+.front > div { padding: 34px 32px 40px 0; } .front > div + div { padding-left: 32px; padding-right: 0; border-left: 1px solid var(--rule); }
+.kick { font: 700 12px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--purple); }
+h1 { font: 900 128px/.82 var(--display); letter-spacing: -.055em; margin: 14px 0 22px; }
+.mk { background: linear-gradient(100deg, transparent 0 2%, var(--marker) 2% 97%, transparent 97%) no-repeat 0 62% / 0% 58%; animation: mark .9s .5s cubic-bezier(.6,0,.2,1) forwards; }
+.mk.s { background-image: linear-gradient(100deg, transparent 0 2%, var(--sandmark) 2% 97%, transparent 97%); animation-delay: 1.4s; }
+@keyframes mark { to { background-size: 100% 58%; } }
+.deck { font: italic 400 24px/1.3 var(--serif); color: var(--ink-2); margin: 0 0 18px; max-width: 24em; }
+.body { columns: 2; column-gap: 28px; column-rule: 1px solid rgba(18,17,16,.2); font-size: 15px; color: var(--ink-2); }
+.body p { margin: 0 0 10px; } .body p:first-child::first-letter { font: 900 54px/.8 var(--display); float: left; margin: 4px 8px 0 0; color: var(--ink); }
+.cta { display: flex; gap: 10px; margin-top: 24px; }
+.fig { border: 2px solid var(--ink); background: var(--paper-2); aspect-ratio: 1.05; position: relative; }
+.fig svg { width: 100%; height: 100%; }
+.cap { font: italic 14px var(--serif); color: var(--muted); margin-top: 8px; } .cap b { font: 700 11px var(--mono); letter-spacing: .1em; color: var(--ink); font-style: normal; text-transform: uppercase; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 18px; border-top: 2px solid var(--ink); }
+.stats div { padding: 10px 0; } .stats b { font: 900 40px/1 var(--display); letter-spacing: -.03em; display: block; } .stats span { font-size: 12.5px; color: var(--muted); }
+/* report as a front page */
+.story { display: grid; grid-template-columns: 1fr 2fr; border-bottom: 1px solid var(--rule); }
+.story > div { padding: 30px 32px 30px 0; } .story > div + div { padding-left: 32px; border-left: 1px solid var(--rule); padding-right: 0; }
+.story h2 { font: 900 64px/.88 var(--display); letter-spacing: -.045em; margin: 10px 0 12px; }
+.byline { font: 600 12px var(--mono); color: var(--muted); }
+.row { display: grid; grid-template-columns: 34px 1fr auto; gap: 14px; padding: 12px 0; border-bottom: 1px solid rgba(18,17,16,.18); align-items: baseline; }
+.row .n { font: 900 22px var(--display); } .row code { font: 600 14px var(--mono); } .row small { display: block; font: italic 14px var(--serif); color: var(--ink-2); }
+.tag { font: 800 11px var(--mono); letter-spacing: .1em; text-transform: uppercase; padding: 3px 6px; background: var(--marker); } .tag.p { background: var(--sandmark); }
+.label { position: fixed; left: 16px; bottom: 14px; z-index: 60; background: #000; color: #fff; font: 700 12px var(--mono); padding: 6px 9px; }
+@media (prefers-reduced-motion: reduce) { .ticker div { animation: none; } .mk { animation: none; background-size: 100% 58%; } }
+</style></head><body>
+<div class="wrap">
+  <header class="mast"><span class="logo">under<em>the</em>rug</span><span class="d">Vol. 1 · The Solana edition · Open beta</span>
+    <span class="r"><span>How it works</span><span>Signals</span><span>Plans</span><span class="pill">KOLs →</span><span class="btn">Sign up / Sign in</span></span></header>
+  <div class="ticker"><div><span>A top-10 KOL: <b>44</b> wallets strongly linked</span><span>Lookup filed 4 min ago: <b>17</b> strong, 9 possible</span><span>200,000+ transactions read</span><span>A KOL's side wallets bought the same token within 12 seconds</span><span>A top-10 KOL: <b>44</b> wallets strongly linked</span><span>Lookup filed 4 min ago: <b>17</b> strong, 9 possible</span><span>200,000+ transactions read</span><span>A KOL's side wallets bought the same token within 12 seconds</span></div></div>
+  <section class="front">
+    <div><span class="kick">Investigation · Side wallets</span>
+      <h1>Lift the <span class="mk">rug.</span></h1>
+      <p class="deck">See the wallets a trader <span class="mk s">doesn't show you</span>, and the transactions behind every link.</p>
+      <div class="body"><p>Paste any Solana wallet. We read a year of its history, follow the money out and back, and compare its trades second by second with every wallet it touches.</p>
+        <p>What comes back is ranked: wallets strongly linked to it on-chain first, possible links after, each with a plain-language reason and the transactions to check it yourself. Then watch them, and hear when several move together.</p></div>
+      <div class="cta"><span class="btn">Continue with Telegram</span><span class="btn o">Email me a code</span></div></div>
+    <div><div class="fig"><svg viewBox="-200 -190 400 380" id="map"></svg></div>
+      <p class="cap"><b>Fig. 1</b> &nbsp;A real lookup around an anonymous top KOL. Closer means a stronger link.</p>
+      <div class="stats"><div><b>44</b><span>strongly linked</span></div><div><b>21</b><span>possible</span></div><div><b>370</b><span>traced</span></div></div></div>
+  </section>
+  <section class="story">
+    <div><span class="kick">Public report</span><h2>62 wallets strongly linked to West.</h2><p class="byline">JDd3…CJPN · filed today · 370 wallets traced</p></div>
+    <div>
+      <div class="row"><span class="n">1</span><span><code>6x3u…KT2G</code><small>West funded it, then 99 transfers went back and forth.</small></span><span class="tag">Strong</span></div>
+      <div class="row"><span class="n">2</span><span><code>DxEL…E4eZ</code><small>Paid for by West when brand new; empties into the same exchange.</small></span><span class="tag">Strong</span></div>
+      <div class="row"><span class="n">3</span><span><code>rcsK…n12a</code><small>Bought the same tokens within seconds, 14 times.</small></span><span class="tag p">Possible</span></div>
+    </div></section>
+  <div style="height:80px"></div>
+</div>
+<span class="label">C · EXPOSÉ (light)</span>
+<script>
+const m = document.getElementById("map"), NS = "http://www.w3.org/2000/svg";
+for (let i = 0; i < 30; i++) { const a = i * 2.4, d = 40 + (i * 37 % 130), x = Math.cos(a) * d, y = Math.sin(a) * d;
+  const l = document.createElementNS(NS, "line"); l.setAttribute("x2", x); l.setAttribute("y2", y); l.setAttribute("stroke", "#121110"); l.setAttribute("stroke-width", ".7"); m.append(l);
+  const c = document.createElementNS(NS, "circle"); c.setAttribute("cx", x); c.setAttribute("cy", y); c.setAttribute("r", 4 + (i * 7 % 9));
+  c.setAttribute("fill", i % 4 ? "#121110" : "#f2eee5"); c.setAttribute("stroke", "#121110"); c.setAttribute("stroke-width", "1.5"); m.append(c);
+  if (i % 4 === 1) { c.setAttribute("fill", "#9945ff"); } }
+const o = document.createElementNS(NS, "circle"); o.setAttribute("r", 18); o.setAttribute("fill", "#9945ff"); o.setAttribute("stroke", "#121110"); o.setAttribute("stroke-width", "3"); m.append(o);
+</script>
+</body></html>

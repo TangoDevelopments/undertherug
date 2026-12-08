@@ -1,0 +1,10 @@
+# Copy to beta.local.toml (gitignored) and give each tester their own code.
+# Codes: 12+ random characters, e.g.  python3 -c 'import secrets; print(secrets.token_urlsafe(12))'
+# Removing a line revokes that tester on their next page load (no restart needed).
+# Admins can also create, edit and pause testers on /admin (stored in the usage DB, not this file).
+
+[invites]
+"replace-with-a-random-code-1" = { name = "Owner", admin = true }        # admin: no daily limit
+"replace-with-a-random-code-2" = { name = "Tester A", plan = "detective" }  # plan sets lookups/day and clusters
+"replace-with-a-random-code-3" = { name = "Tester B", daily_lookups = 5 }   # no plan: Rookie; own lookups/day
+# Plans (undertherug/plans.py): rookie (default) 1 lookup a day, 2 clusters; detective 2 and 5; chief 10 and 20.

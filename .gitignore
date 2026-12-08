@@ -1,0 +1,43 @@
+.venv/
+__pycache__/
+*.egg-info/
+*.sqlite
+*.db
+config.local.toml
+.env
+
+validation/*.local.toml
+validation/*.local.json
+out*.json
+.utr_cache.sqlite*
+
+# utr refresh output (may include private wallets)
+reports/
+
+# beta app: invite codes and usage (private)
+beta.local.toml
+
+# CabalSpy KOL list and downloaded avatars (third-party data; refetch with `utr kols sync`)
+kols/
+
+# private lists on the server / owner (never public)
+*.local.txt
+*.local.md
+validation/server_reports/
+validation/judge_eval/
+
+# scratch output from lookups and timing runs
+err_*.txt
+inspect_*.txt
+t[0-9]*.txt
+time_*.txt
+
+# OS / tool noise
+.DS_Store
+.pytest_cache/
+.claude/settings.local.json
+
+# design mockups built from private validation wallets (keep local only)
+design/mockup.html
+docs/design/facelift/a-board.html
+docs/design/facelift/b-woven.html

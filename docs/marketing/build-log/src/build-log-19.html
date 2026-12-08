@@ -1,0 +1,60 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face { font-family: "Cabinet Grotesk"; src: url("CabinetGrotesk-Variable.woff2"); font-weight: 100 900; }
+@font-face { font-family: "Satoshi"; src: url("Satoshi-Variable.woff2"); font-weight: 300 900; }
+* { box-sizing: border-box; margin: 0; }
+html, body { width: 1600px; height: 900px; overflow: hidden; }
+body { background: radial-gradient(1100px 700px at 78% 45%, #1f1233 0%, #0b0a10 55%, #07080a 100%); color: #eeeff1;
+  font-family: "Satoshi", system-ui, sans-serif; padding: 72px 88px; position: relative; }
+.brand { display: flex; align-items: center; gap: 12px; font: 800 30px "Cabinet Grotesk"; letter-spacing: -.5px; }
+.brand i { font-style: normal; color: #9945ff; }
+.tag { position: absolute; top: 84px; right: 88px; font: 700 18px ui-monospace, Menlo, monospace; letter-spacing: 3px;
+  color: #b98bff; text-transform: uppercase; }
+h1 { font: 800 76px/1.02 "Cabinet Grotesk"; letter-spacing: -2px; margin-top: 52px; max-width: 1200px; }
+h1 em { font-style: normal; color: #9945ff; }
+.sub { font-size: 28px; color: #b7bbc4; margin-top: 18px; max-width: 1100px; line-height: 1.35; }
+.foot { position: absolute; bottom: 60px; left: 88px; right: 88px; display: flex; justify-content: space-between;
+  font: 600 18px ui-monospace, Menlo, monospace; letter-spacing: 3px; color: #828793; }
+.panel { background: rgba(22, 25, 32, .78); border: 1px solid rgba(255,255,255,.1); border-radius: 22px; }
+.mono { font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+.purple { color: #9945ff; } .sand { color: #d8b47a; } .ok { color: #3ccf8e; } .muted { color: #828793; }
+
+body { background: #0e0d0c; color: #f1ece2; }
+body::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .07;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.kick { font: 700 18px ui-monospace, Menlo, monospace; letter-spacing: 4px; color: #d8b47a; text-transform: uppercase; margin-top: 46px; }
+h1 { text-transform: uppercase; font-size: 76px; line-height: .92; letter-spacing: -2px; margin-top: 14px; } h1 em { color: #9945ff; }
+.sub { color: #c9c1b3; } .foot { color: #8f877a; }
+.paper { background: #ebe5d8; color: #161411; box-shadow: 0 30px 50px -24px #000; }
+.stampx { display: inline-block; border: 4px solid currentColor; border-radius: 8px; color: #c9a6ff; padding: 12px 18px 10px;
+  font: 800 30px "Cabinet Grotesk"; letter-spacing: 1px; text-transform: uppercase; text-align: center; transform: rotate(-10deg); opacity: .92; }
+.stampx small { display: block; font: 700 14px ui-monospace, Menlo, monospace; letter-spacing: 3px; margin-top: 6px; }
+
+h1 { font-size: 72px; } .sub { max-width: 640px; font-size: 25px; }
+.g19 { position: absolute; right: 80px; top: 150px; width: 760px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px 28px; }
+.k19 { position: relative; padding: 22px 24px 20px; border-radius: 2px; }
+.t19 { position: absolute; top: -13px; right: 16px; background: #d8b47a; color: #161411; font: 700 14px ui-monospace, Menlo, monospace; letter-spacing: 2px; padding: 4px 8px; }
+.h19 { display: flex; gap: 14px; align-items: center; } .h19 b { font: 800 28px "Cabinet Grotesk"; }
+.h19s { font-size: 16px; color: #5f584d; } .av19 { width: 52px; height: 52px; border: 3px solid #fff; border-radius: 3px; box-shadow: 0 3px 8px -3px rgba(0,0,0,.5); }
+.n19 { margin-top: 12px; font-size: 18px; color: #5f584d; } .n19 b { font: 800 28px "Cabinet Grotesk"; margin-right: 3px; }
+.pu19 { color: #6f27d6; } .sa19 { color: #8a6428; margin-left: 12px; }
+.url19 { position: absolute; left: 88px; top: 560px; font-size: 24px; color: #f1ece2; border-bottom: 2px solid #d8b47a; padding-bottom: 6px; }
+.st19 { position: absolute; left: 470px; top: 600px; font-size: 44px; }
+</style></head><body>
+<div class="brand"><svg viewBox="0 0 32 32" width="40" height="40"><mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="32" height="32"><rect width="32" height="32" fill="#fff"/><g fill="#000"><circle cx="12" cy="14.6" r="3.3"/><path d="M8.9 13C7.7 11.2 7.8 9.2 8.7 8C9.5 9.8 10.4 11 11.4 11.5Z"/><path d="M15.1 13C16.3 11.2 16.2 9.2 15.3 8C14.5 9.8 13.6 11 12.6 11.5Z"/><path d="M5.5 23.5C5.5 20.2 8.5 19.2 12 19.2S18.5 20.2 18.5 23.5Z"/></g></mask><path fill="#eeeff1" d="M5 7H21L30 16V22A3 3 0 0 1 27 25H5A3 3 0 0 1 2 22V10A3 3 0 0 1 5 7Z" mask="url(#m)"/><path d="M21 7L30 16H21Z" fill="#9945ff"/></svg><span>under<i>the</i>rug</span></div><div class="kick">Free to browse</div>
+<h1>Every KOL report.<br><em>Free. Public.</em></h1><p class="sub">Every trader we've scanned, open to anyone: the wallets strongly linked to them on-chain and the transactions behind each link. No sign-in.</p>
+<div class="g19"><div class="paper k19" style="transform:rotate(-1.2deg)"><span class="t19">FILE 01</span>
+  <div class="h19"><span class="av19" style="background:#5a4a7a"></span><div><b>Trader A</b><div class="mono h19s">@trader_a</div></div></div>
+  <div class="n19"><b class="pu19">12</b> strong <b class="sa19">5</b> possible</div></div><div class="paper k19" style="transform:rotate(0.8deg)"><span class="t19">FILE 02</span>
+  <div class="h19"><span class="av19" style="background:#7a6248"></span><div><b>Trader B</b><div class="mono h19s">@trader_b</div></div></div>
+  <div class="n19"><b class="pu19">7</b> strong <b class="sa19">9</b> possible</div></div><div class="paper k19" style="transform:rotate(-0.4deg)"><span class="t19">FILE 03</span>
+  <div class="h19"><span class="av19" style="background:#4a6a58"></span><div><b>Trader C</b><div class="mono h19s">@trader_c</div></div></div>
+  <div class="n19"><b class="pu19">21</b> strong <b class="sa19">4</b> possible</div></div><div class="paper k19" style="transform:rotate(1.1deg)"><span class="t19">FILE 04</span>
+  <div class="h19"><span class="av19" style="background:#4a5a7a"></span><div><b>Trader D</b><div class="mono h19s">@trader_d</div></div></div>
+  <div class="n19"><b class="pu19">3</b> strong <b class="sa19">11</b> possible</div></div><div class="paper k19" style="transform:rotate(-0.9deg)"><span class="t19">FILE 05</span>
+  <div class="h19"><span class="av19" style="background:#7a4a5a"></span><div><b>Trader E</b><div class="mono h19s">@trader_e</div></div></div>
+  <div class="n19"><b class="pu19">9</b> strong <b class="sa19">2</b> possible</div></div><div class="paper k19" style="transform:rotate(0.5deg)"><span class="t19">FILE 06</span>
+  <div class="h19"><span class="av19" style="background:#6a5a8a"></span><div><b>Trader F</b><div class="mono h19s">@trader_f</div></div></div>
+  <div class="n19"><b class="pu19">15</b> strong <b class="sa19">6</b> possible</div></div></div>
+<div class="url19 mono">undertherug.io/kols</div>
+<div class="stampx st19">Free<small>NO SIGN-IN NEEDED</small></div>
+<div class="foot"><span>UNDERTHERUG.IO</span><span>EVIDENCE, NOT PROOF OF OWNERSHIP</span></div></body></html>

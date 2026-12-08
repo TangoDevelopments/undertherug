@@ -1,0 +1,18 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "utr-view",
+      "runtimeExecutable": ".venv/bin/utr",
+      "runtimeArgs": [
+        "view",
+        "--from",
+        "out_cooker20.json",
+        "--no-cache",
+        "--port",
+        "8765"
+      ],
+      "port": 8765
+    }
+  ]
+}

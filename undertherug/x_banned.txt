@@ -1,0 +1,26 @@
+# Words and phrases an X draft may never use (docs/marketing/x-autopilot.md section 4). One per line, matched as
+# whole words, case-insensitive. The brand (UnderTheRug, undertherug.io, @UnderTheRugIO) and the disclaimer are
+# taken out before matching.
+same person
+alt
+alts
+his wallet
+her wallet
+their wallet
+owns
+owner of
+exposed
+caught
+rug
+rugged
+scam
+insider
+fraud
+buy
+sell now
+ape
+moon
+100x
+pump
+guaranteed
+financial advice

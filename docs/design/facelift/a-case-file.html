@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Direction A: Case File</title>
+<style>
+@font-face { font-family: "Cabinet Grotesk"; src: url("../../../undertherug/static/fonts/CabinetGrotesk-Variable.woff2") format("woff2"); font-weight: 100 900; }
+@font-face { font-family: "Satoshi"; src: url("../../../undertherug/static/fonts/Satoshi-Variable.woff2") format("woff2"); font-weight: 300 900; }
+:root { --ink: #0e0d0c; --ink-2: #1a1816; --paper: #ebe5d8; --paper-2: #dfd7c6; --rule: rgba(14,13,12,.16); --text: #f1ece2; --muted: #8f877a;
+  --purple: #9945ff; --stamp: #7b2fe0; --sand: #d8b47a; --hl: rgba(216,180,122,.55);
+  --display: "Cabinet Grotesk", system-ui, sans-serif; --sans: "Satoshi", system-ui, sans-serif; --mono: ui-monospace, "SF Mono", Menlo, monospace; }
+* { box-sizing: border-box; } body { margin: 0; background: var(--ink); color: var(--text); font: 16px/1.55 var(--sans); }
+body::before { content: ""; position: fixed; inset: 0; pointer-events: none; opacity: .07; z-index: 50;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 32px; }
+nav { display: flex; align-items: center; gap: 26px; height: 74px; border-bottom: 1px solid rgba(241,236,226,.1); font-size: 14px; }
+.logo { font: 800 20px var(--display); letter-spacing: -.02em; display: flex; gap: 8px; align-items: center; }
+.logo i { width: 26px; height: 20px; background: var(--text); border-radius: 3px; position: relative; clip-path: polygon(0 0, 68% 0, 100% 45%, 100% 100%, 0 100%); }
+.logo i::after { content: ""; position: absolute; right: 0; top: 0; width: 32%; height: 45%; background: var(--purple); clip-path: polygon(0 0, 100% 100%, 0 100%); }
+nav .case { font: 500 11px var(--mono); letter-spacing: .14em; color: var(--muted); text-transform: uppercase; }
+nav .r { margin-left: auto; display: flex; gap: 22px; align-items: center; color: #c9c1b3; }
+.tab { font: 600 12px var(--mono); letter-spacing: .1em; text-transform: uppercase; border: 1px solid rgba(241,236,226,.25); padding: 8px 12px; border-radius: 3px; }
+.btn { font: 700 14px var(--sans); background: var(--purple); color: #fff; padding: 12px 18px; border-radius: 3px; display: inline-block; box-shadow: 4px 4px 0 var(--paper); }
+.hero { display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; padding: 70px 0 90px; align-items: start; }
+.k { font: 600 11.5px var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--sand); }
+h1 { font: 800 104px/.86 var(--display); letter-spacing: -.045em; margin: 20px 0 26px; text-transform: uppercase; }
+.redact { position: relative; display: inline-block; }
+.redact::after { content: ""; position: absolute; left: -6px; right: -6px; top: 8%; bottom: 4%; background: #000; transform-origin: right;
+  animation: lift 1.1s 1s cubic-bezier(.7,0,.2,1) forwards; box-shadow: 0 0 0 1px #2a2723; }
+@keyframes lift { to { transform: scaleX(0); } }
+.redact b { color: var(--purple); }
+.lead { color: #c9c1b3; font-size: 18px; max-width: 30em; }
+.lead mark { background: linear-gradient(transparent 55%, var(--hl) 55%); color: inherit; }
+/* the folder */
+.folder { position: relative; margin-top: 14px; }
+.folder .tabs { display: flex; gap: 4px; }
+.folder .tabs span { background: var(--paper-2); color: var(--ink); font: 600 11px var(--mono); letter-spacing: .1em; padding: 8px 14px 6px; border-radius: 6px 6px 0 0; text-transform: uppercase; }
+.folder .tabs span:first-child { background: var(--paper); }
+.sheet { background: var(--paper); color: var(--ink); padding: 26px 28px 30px; border-radius: 0 4px 4px 4px; position: relative; transform: rotate(-.6deg);
+  box-shadow: 0 30px 60px -30px #000, 10px 10px 0 -2px var(--paper-2); }
+.sheet h3 { font: 800 30px/1 var(--display); letter-spacing: -.02em; margin: 6px 0 4px; }
+.sheet .meta { font: 500 12px var(--mono); color: #6b6357; display: flex; gap: 18px; border-bottom: 1px dashed var(--rule); padding-bottom: 12px; }
+.ex { display: grid; grid-template-columns: 34px 1fr auto; gap: 12px; align-items: center; padding: 11px 0; border-bottom: 1px solid var(--rule); font-size: 14px; }
+.ex .n { font: 700 12px var(--mono); color: #8a8072; }
+.ex code { font: 600 13.5px var(--mono); position: relative; }
+.ex code.x::after { content: ""; position: absolute; left: 34%; right: -2px; top: -1px; bottom: -1px; background: var(--ink); animation: lift .6s cubic-bezier(.7,0,.2,1) forwards; transform-origin: right; }
+.ex:nth-child(3) code::after { animation-delay: 1.6s; } .ex:nth-child(4) code::after { animation-delay: 1.9s; } .ex:nth-child(5) code::after { animation-delay: 2.2s; } .ex:nth-child(6) code::after { animation-delay: 2.5s; }
+.ex small { display: block; color: #6b6357; font-size: 12.5px; }
+.bnd { font: 700 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; padding: 4px 7px; border: 1.5px solid currentColor; border-radius: 2px; }
+.bnd.s { color: var(--stamp); } .bnd.p { color: #9a7034; }
+.stamp { position: absolute; right: -18px; top: 70px; transform: rotate(-13deg); color: var(--stamp); border: 3px solid currentColor; border-radius: 6px;
+  font: 800 19px/1 var(--display); letter-spacing: .04em; text-transform: uppercase; padding: 9px 12px; opacity: 0; mix-blend-mode: multiply;
+  animation: stamp .35s 2.9s cubic-bezier(.3,1.6,.5,1) forwards; text-align: center; }
+.stamp small { display: block; font: 600 10px var(--mono); letter-spacing: .12em; margin-top: 4px; }
+@keyframes stamp { from { opacity: 0; transform: rotate(-13deg) scale(1.6); } to { opacity: .9; transform: rotate(-13deg) scale(1); } }
+.clip { position: absolute; top: -16px; left: 46%; width: 18px; height: 44px; border: 3px solid #9a948a; border-radius: 9px; }
+/* evidence strip */
+.strip { border-top: 1px solid rgba(241,236,226,.12); border-bottom: 1px solid rgba(241,236,226,.12); display: grid; grid-template-columns: repeat(5, 1fr); }
+.strip div { padding: 22px 18px; border-right: 1px solid rgba(241,236,226,.12); } .strip div:last-child { border-right: 0; }
+.strip b { display: block; font: 700 11px var(--mono); letter-spacing: .14em; color: var(--sand); text-transform: uppercase; margin-bottom: 8px; }
+.strip span { font: 700 19px/1.15 var(--display); }
+/* kols */
+.sec { padding: 80px 0; } .sec h2 { font: 800 56px/.95 var(--display); letter-spacing: -.035em; text-transform: uppercase; margin: 12px 0 34px; }
+.cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.card { background: var(--paper); color: var(--ink); padding: 16px; border-radius: 3px; position: relative; }
+.card:nth-child(odd) { transform: rotate(.7deg); } .card:nth-child(even) { transform: rotate(-.5deg); }
+.card .ph { height: 120px; background: repeating-linear-gradient(135deg, #cfc6b3 0 6px, #d8d0bf 6px 12px); display: grid; place-items: center; font: 800 40px var(--display); color: #7a7060; }
+.card h4 { font: 800 22px var(--display); margin: 12px 0 2px; } .card .f { font: 500 12px var(--mono); color: #6b6357; }
+.card .c { display: flex; gap: 14px; margin-top: 10px; font: 700 13px var(--mono); } .card .c .s { color: var(--stamp); } .card .c .p { color: #9a7034; }
+.card::before { content: "FILE 0" attr(data-n); position: absolute; top: -10px; right: 12px; background: var(--sand); color: var(--ink); font: 700 10px var(--mono); padding: 3px 6px; letter-spacing: .1em; }
+.note { font: 500 12px var(--mono); color: var(--muted); margin-top: 26px; }
+.label { position: fixed; left: 16px; bottom: 14px; z-index: 60; background: #fff; color: #000; font: 700 12px var(--mono); padding: 6px 9px; }
+@media (prefers-reduced-motion: reduce) { *, *::after { animation-duration: .01s !important; animation-delay: 0s !important; } }
+</style></head><body>
+<div class="wrap">
+  <nav><span class="logo"><i></i>undertherug</span><span class="case">Case desk · Solana · Open beta</span>
+    <span class="r"><span>How it works</span><span>Signals</span><span>Plans</span><span class="tab">KOL files →</span><span class="btn">Open a file</span></span></nav>
+  <section class="hero">
+    <div><span class="k">Exhibit A · Side wallets</span>
+      <h1>Lift the<br><span class="redact"><b>rug.</b></span></h1>
+      <p class="lead">Paste any Solana wallet. We trace its funding, transfers and trades, and file every wallet <mark>strongly linked to it on-chain</mark>, each with the transactions that prove it.</p>
+      <p style="margin-top:30px"><span class="btn">Continue with Telegram</span> &nbsp; <span class="tab">Email me a code</span></p></div>
+    <div class="folder"><div class="clip"></div>
+      <div class="tabs"><span>Case 0417</span><span>Evidence</span><span>Map</span></div>
+      <div class="sheet">
+        <span class="k" style="color:#8a6a2f">Subject · a top KOL</span>
+        <h3>44 wallets strongly linked</h3>
+        <div class="meta"><span>370 traced</span><span>21 possible</span><span>Filed today</span></div>
+        <div class="ex"><span class="n">E1</span><span><code class="x">6x3u…KT2G</code><small>Funding · back and forth · batch sends</small></span><span class="bnd s">Strong</span></div>
+        <div class="ex"><span class="n">E2</span><span><code class="x">DxEL…E4eZ</code><small>Funding · back and forth</small></span><span class="bnd s">Strong</span></div>
+        <div class="ex"><span class="n">E3</span><span><code class="x">5S8f…J5Wq</code><small>Trading in sync · 41 times</small></span><span class="bnd s">Strong</span></div>
+        <div class="ex"><span class="n">E4</span><span><code class="x">rcsK…n12a</code><small>Same destination</small></span><span class="bnd p">Possible</span></div>
+        <div class="stamp">Strongly linked<small>on-chain</small></div>
+      </div></div>
+  </section>
+  <div class="strip"><div><b>01 Funding</b><span>Who paid for whom</span></div><div><b>02 Back and forth</b><span>Transfers both ways</span></div><div><b>03 Batch sends</b><span>One bag, many wallets</span></div><div><b>04 Destination</b><span>Emptied into one place</span></div><div><b>05 In sync</b><span>Same trade, same second</span></div></div>
+  <section class="sec"><span class="k">The files · free to browse</span><h2>Every KOL<br>we've opened.</h2>
+    <div class="cards"><div class="card" data-n="1"><div class="ph">C</div><h4>Cooker</h4><div class="f">@CookerFlips</div><div class="c"><span class="s">44 strong</span><span class="p">21 possible</span></div></div>
+      <div class="card" data-n="2"><div class="ph">W</div><h4>West</h4><div class="f">@ratwizardx</div><div class="c"><span class="s">62 strong</span><span class="p">25 possible</span></div></div>
+      <div class="card" data-n="3"><div class="ph">K</div><h4>Kadenox</h4><div class="f">@kadenox</div><div class="c"><span class="s">17 strong</span><span class="p">9 possible</span></div></div>
+      <div class="card" data-n="4"><div class="ph">S</div><h4>Scharo</h4><div class="f">@XScharo</div><div class="c"><span class="s">8 strong</span><span class="p">4 possible</span></div></div></div>
+    <p class="note">On-chain evidence, not proof of ownership.</p></section>
+</div>
+<span class="label">A · CASE FILE</span>
+</body></html>

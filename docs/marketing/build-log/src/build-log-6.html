@@ -1,0 +1,42 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face { font-family: "Cabinet Grotesk"; src: url("CabinetGrotesk-Variable.woff2"); font-weight: 100 900; }
+@font-face { font-family: "Satoshi"; src: url("Satoshi-Variable.woff2"); font-weight: 300 900; }
+* { box-sizing: border-box; margin: 0; }
+html, body { width: 1600px; height: 900px; overflow: hidden; }
+body { background: radial-gradient(1100px 700px at 78% 45%, #1f1233 0%, #0b0a10 55%, #07080a 100%); color: #eeeff1;
+  font-family: "Satoshi", system-ui, sans-serif; padding: 72px 88px; position: relative; }
+.brand { display: flex; align-items: center; gap: 12px; font: 800 30px "Cabinet Grotesk"; letter-spacing: -.5px; }
+.brand i { font-style: normal; color: #9945ff; }
+.tag { position: absolute; top: 84px; right: 88px; font: 700 18px ui-monospace, Menlo, monospace; letter-spacing: 3px;
+  color: #b98bff; text-transform: uppercase; }
+h1 { font: 800 76px/1.02 "Cabinet Grotesk"; letter-spacing: -2px; margin-top: 52px; max-width: 1200px; }
+h1 em { font-style: normal; color: #9945ff; }
+.sub { font-size: 28px; color: #b7bbc4; margin-top: 18px; max-width: 1100px; line-height: 1.35; }
+.foot { position: absolute; bottom: 60px; left: 88px; right: 88px; display: flex; justify-content: space-between;
+  font: 600 18px ui-monospace, Menlo, monospace; letter-spacing: 3px; color: #828793; }
+.panel { background: rgba(22, 25, 32, .78); border: 1px solid rgba(255,255,255,.1); border-radius: 22px; }
+.mono { font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+.purple { color: #9945ff; } .sand { color: #d8b47a; } .ok { color: #3ccf8e; } .muted { color: #828793; }
+
+.six { display: grid; grid-template-columns: 760px 1fr; gap: 56px; margin-top: 40px; align-items: start; }
+.tg { padding: 24px 28px; background: #17212b; border-color: rgba(255,255,255,.08); }
+.hd { display: flex; gap: 14px; align-items: center; font-size: 22px; padding-bottom: 14px; border-bottom: 1px solid rgba(255,255,255,.08); }
+.av { width: 46px; height: 46px; border-radius: 50%; background: #9945ff; display: grid; place-items: center; font-weight: 800; }
+.msg { background: #182533; border-radius: 16px; padding: 14px 22px; margin-top: 12px; font-size: 23px; line-height: 1.45; }
+.msg .mono { font-size: 19px; } .btns { display: flex; gap: 10px; margin-top: 12px; }
+.btns span { flex: 1; text-align: center; background: #2b5278; border-radius: 10px; padding: 8px; font-size: 19px; }
+.pts { list-style: none; padding: 0; font-size: 30px; line-height: 1.35; color: #b7bbc4; display: grid; gap: 22px; margin-top: 16px; }
+.pts li::before { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: #9945ff; margin-right: 16px; vertical-align: middle; }
+</style></head><body>
+<div class="brand"><svg viewBox="0 0 32 32" width="40" height="40"><mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="32" height="32"><rect width="32" height="32" fill="#fff"/><g fill="#000"><circle cx="12" cy="14.6" r="3.3"/><path d="M8.9 13C7.7 11.2 7.8 9.2 8.7 8C9.5 9.8 10.4 11 11.4 11.5Z"/><path d="M15.1 13C16.3 11.2 16.2 9.2 15.3 8C14.5 9.8 13.6 11 12.6 11.5Z"/><path d="M5.5 23.5C5.5 20.2 8.5 19.2 12 19.2S18.5 20.2 18.5 23.5Z"/></g></mask><path fill="#eeeff1" d="M5 7H21L30 16V22A3 3 0 0 1 27 25H5A3 3 0 0 1 2 22V10A3 3 0 0 1 5 7Z" mask="url(#m)"/><path d="M21 7L30 16H21Z" fill="#9945ff"/></svg><span>under<i>the</i>rug</span></div><div class="tag">Build log #6</div>
+<h1>Watch a cluster, <em>not a wallet.</em></h1>
+<div class="six">
+  <div class="panel tg"><div class="hd"><span class="av">U</span><div><b>UnderTheRug alerts</b><div class="muted">bot</div></div></div>
+    <div class="msg">🔔 <b>Trader A cluster</b><br>3 wallets traded <b>$TOKEN</b> within 4 min<br>
+      <span class="mono muted">AbC1…xYz9 · DeF2…uVw3 · GhJ3…kLm4</span><br><span class="muted">seconds after it landed on-chain</span>
+      <div class="btns"><span>Open on UnderTheRug</span><span>Solscan</span></div></div>
+    <div class="msg">🆕 <b>New linked wallet</b> in Trader A cluster<br><span class="mono muted">MnO5…pQr6</span> · added to the cluster</div></div>
+  <ul class="pts"><li>A trader and their linked wallets, saved as one cluster</li><li>Pings on the site and on Telegram</li>
+    <li>New linked wallets join on their own</li><li>Filter by token type and trade size</li></ul>
+</div>
+<div class="foot"><span>UNDERTHERUG.IO</span><span>EVIDENCE, NOT PROOF OF OWNERSHIP</span></div></body></html>

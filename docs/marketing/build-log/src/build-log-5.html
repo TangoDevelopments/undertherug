@@ -1,0 +1,34 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face { font-family: "Cabinet Grotesk"; src: url("CabinetGrotesk-Variable.woff2"); font-weight: 100 900; }
+@font-face { font-family: "Satoshi"; src: url("Satoshi-Variable.woff2"); font-weight: 300 900; }
+* { box-sizing: border-box; margin: 0; }
+html, body { width: 1600px; height: 900px; overflow: hidden; }
+body { background: radial-gradient(1100px 700px at 78% 45%, #1f1233 0%, #0b0a10 55%, #07080a 100%); color: #eeeff1;
+  font-family: "Satoshi", system-ui, sans-serif; padding: 72px 88px; position: relative; }
+.brand { display: flex; align-items: center; gap: 12px; font: 800 30px "Cabinet Grotesk"; letter-spacing: -.5px; }
+.brand i { font-style: normal; color: #9945ff; }
+.tag { position: absolute; top: 84px; right: 88px; font: 700 18px ui-monospace, Menlo, monospace; letter-spacing: 3px;
+  color: #b98bff; text-transform: uppercase; }
+h1 { font: 800 76px/1.02 "Cabinet Grotesk"; letter-spacing: -2px; margin-top: 52px; max-width: 1200px; }
+h1 em { font-style: normal; color: #9945ff; }
+.sub { font-size: 28px; color: #b7bbc4; margin-top: 18px; max-width: 1100px; line-height: 1.35; }
+.foot { position: absolute; bottom: 60px; left: 88px; right: 88px; display: flex; justify-content: space-between;
+  font: 600 18px ui-monospace, Menlo, monospace; letter-spacing: 3px; color: #828793; }
+.panel { background: rgba(22, 25, 32, .78); border: 1px solid rgba(255,255,255,.1); border-radius: 22px; }
+.mono { font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+.purple { color: #9945ff; } .sand { color: #d8b47a; } .ok { color: #3ccf8e; } .muted { color: #828793; }
+
+.lk { margin-top: 36px; padding: 26px 40px; width: 1424px; } .lr { color: #b98bff; letter-spacing: 3px; font-size: 18px; font-weight: 700; }
+.who { font: 800 44px "Cabinet Grotesk"; margin: 8px 0 14px; } .who span { font-size: 26px; font-weight: 400; }
+.bar { height: 6px; background: #1c1f27; border-radius: 4px; margin-bottom: 10px; } .bar i { display: block; height: 100%; width: 78%; background: #9945ff; border-radius: 4px; }
+.stp { display: grid; grid-template-columns: 46px 1fr auto; align-items: center; padding: 6px 0; font-size: 25px; }
+.stp .d { color: #828793; font-size: 20px; } .stp.wait .t { color: #555a64; }
+.ic { width: 28px; height: 28px; border-radius: 50%; display: inline-block; }
+.done .ic { background: #9945ff; color: #fff; font-size: 17px; font-weight: 800; display: grid; place-items: center; }
+.run .ic { border: 3px solid #9945ff; border-left-color: transparent; } .wait .ic { border: 3px solid #555a64; }
+</style></head><body>
+<div class="brand"><svg viewBox="0 0 32 32" width="40" height="40"><mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="32" height="32"><rect width="32" height="32" fill="#fff"/><g fill="#000"><circle cx="12" cy="14.6" r="3.3"/><path d="M8.9 13C7.7 11.2 7.8 9.2 8.7 8C9.5 9.8 10.4 11 11.4 11.5Z"/><path d="M15.1 13C16.3 11.2 16.2 9.2 15.3 8C14.5 9.8 13.6 11 12.6 11.5Z"/><path d="M5.5 23.5C5.5 20.2 8.5 19.2 12 19.2S18.5 20.2 18.5 23.5Z"/></g></mask><path fill="#eeeff1" d="M5 7H21L30 16V22A3 3 0 0 1 27 25H5A3 3 0 0 1 2 22V10A3 3 0 0 1 5 7Z" mask="url(#m)"/><path d="M21 7L30 16H21Z" fill="#9945ff"/></svg><span>under<i>the</i>rug</span></div><div class="tag">Build log #5</div>
+<h1>No black box. <em>Watch it work.</em></h1>
+<div class="panel lk"><div class="lr mono">● LOOKUP RUNNING</div><div class="who">A trader <span class="mono muted">(AbC1…xYz9)</span></div>
+  <div class="bar"><i></i></div><div class="stp done"><span class="ic">&#10003;</span><span class="t">Wallet history</span><span class="d mono">2,206 transactions · 0:16</span></div><div class="stp done"><span class="ic">&#10003;</span><span class="t">A year of large transfers</span><span class="d mono">done: past year · 0:12</span></div><div class="stp done"><span class="ic">&#10003;</span><span class="t">Funding tree</span><span class="d mono">14 wallets in the tree · 0:11</span></div><div class="stp done"><span class="ic">&#10003;</span><span class="t">Direct transfers</span><span class="d mono">7 wallets traded money with it · 0:01</span></div><div class="stp done"><span class="ic">&#10003;</span><span class="t">Shared destinations</span><span class="d mono">1 shared · 0:09</span></div><div class="stp run"><span class="ic"></span><span class="t">Matching trades</span><span class="d mono"></span></div></div>
+<div class="foot"><span>UNDERTHERUG.IO</span><span>EVIDENCE, NOT PROOF OF OWNERSHIP</span></div></body></html>

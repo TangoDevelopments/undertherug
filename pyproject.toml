@@ -1,0 +1,26 @@
+[project]
+name = "undertherug"
+version = "0.1.0"
+description = "Side Wallet Finder: rank Solana wallets strongly linked on-chain to a target wallet."
+requires-python = ">=3.11"
+dependencies = []  # stdlib only for v1; HTTP via urllib
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+cards = ["pillow>=11"]  # share cards drawn on the server (sharecard.py); without it pages use the default preview
+
+[project.scripts]
+utr = "undertherug.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["undertherug*"]
+
+[tool.setuptools.package-data]
+undertherug = ["data/*.toml", "schema.sql", "x_banned.txt", "buildlog/posts.md", "buildlog/images/*.png", "jabs/posts.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

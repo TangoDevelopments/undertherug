@@ -1,0 +1,47 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face { font-family: "Cabinet Grotesk"; src: url("CabinetGrotesk-Variable.woff2"); font-weight: 100 900; }
+@font-face { font-family: "Satoshi"; src: url("Satoshi-Variable.woff2"); font-weight: 300 900; }
+* { box-sizing: border-box; margin: 0; }
+html, body { width: 1600px; height: 900px; overflow: hidden; }
+body { background: radial-gradient(1100px 700px at 78% 45%, #1f1233 0%, #0b0a10 55%, #07080a 100%); color: #eeeff1;
+  font-family: "Satoshi", system-ui, sans-serif; padding: 72px 88px; position: relative; }
+.brand { display: flex; align-items: center; gap: 12px; font: 800 30px "Cabinet Grotesk"; letter-spacing: -.5px; }
+.brand i { font-style: normal; color: #9945ff; }
+.tag { position: absolute; top: 84px; right: 88px; font: 700 18px ui-monospace, Menlo, monospace; letter-spacing: 3px;
+  color: #b98bff; text-transform: uppercase; }
+h1 { font: 800 76px/1.02 "Cabinet Grotesk"; letter-spacing: -2px; margin-top: 52px; max-width: 1200px; }
+h1 em { font-style: normal; color: #9945ff; }
+.sub { font-size: 28px; color: #b7bbc4; margin-top: 18px; max-width: 1100px; line-height: 1.35; }
+.foot { position: absolute; bottom: 60px; left: 88px; right: 88px; display: flex; justify-content: space-between;
+  font: 600 18px ui-monospace, Menlo, monospace; letter-spacing: 3px; color: #828793; }
+.panel { background: rgba(22, 25, 32, .78); border: 1px solid rgba(255,255,255,.1); border-radius: 22px; }
+.mono { font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+.purple { color: #9945ff; } .sand { color: #d8b47a; } .ok { color: #3ccf8e; } .muted { color: #828793; }
+
+.nine { display: grid; grid-template-columns: 560px 60px 1fr; gap: 24px; margin-top: 44px; align-items: start; }
+.sr, .tv { padding: 24px 28px; } .q { font-size: 24px; padding: 14px 18px; border: 2px solid #9945ff; border-radius: 14px; margin-bottom: 14px; }
+.q i { display: inline-block; width: 2px; height: 26px; background: #eeeff1; vertical-align: middle; margin-left: 3px; }
+.hit { display: flex; gap: 16px; align-items: center; padding: 12px 14px; border-radius: 14px; font-size: 26px; }
+.hit.on { background: #1c1f27; } .hit .mono, .th .mono { font-size: 20px; margin-top: 2px; }
+.ava { width: 54px; height: 54px; border-radius: 50%; flex: none; } .ava.big { width: 70px; height: 70px; }
+.a1 { background: linear-gradient(135deg, #9945ff, #3a2a5c); } .a2 { background: linear-gradient(135deg, #d8b47a, #3a3020); }
+.arrow { font-size: 54px; color: #9945ff; text-align: center; margin-top: 120px; }
+.th { display: flex; gap: 18px; align-items: center; font-size: 30px; margin-bottom: 14px; }
+.tw { display: grid; grid-template-columns: 1fr auto auto; gap: 22px; align-items: center; padding: 14px 18px; margin-top: 10px;
+  border: 1px solid rgba(255,255,255,.1); border-radius: 14px; font-size: 22px; }
+.tw .mono { font-size: 22px; } .tw .n b { font: 800 28px "Cabinet Grotesk"; }
+.bt { border: 1px solid rgba(255,255,255,.18); border-radius: 10px; padding: 6px 14px; font-size: 19px; font-weight: 700; }
+.cap { font-size: 20px; margin-top: 16px; padding-left: 4px; }
+</style></head><body>
+<div class="brand"><svg viewBox="0 0 32 32" width="40" height="40"><mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="32" height="32"><rect width="32" height="32" fill="#fff"/><g fill="#000"><circle cx="12" cy="14.6" r="3.3"/><path d="M8.9 13C7.7 11.2 7.8 9.2 8.7 8C9.5 9.8 10.4 11 11.4 11.5Z"/><path d="M15.1 13C16.3 11.2 16.2 9.2 15.3 8C14.5 9.8 13.6 11 12.6 11.5Z"/><path d="M5.5 23.5C5.5 20.2 8.5 19.2 12 19.2S18.5 20.2 18.5 23.5Z"/></g></mask><path fill="#eeeff1" d="M5 7H21L30 16V22A3 3 0 0 1 27 25H5A3 3 0 0 1 2 22V10A3 3 0 0 1 5 7Z" mask="url(#m)"/><path d="M21 7L30 16H21Z" fill="#9945ff"/></svg><span>under<i>the</i>rug</span></div><div class="tag">Build log #9</div>
+<h1>One trader, <em>one row.</em></h1><p class="sub">Several public wallets under one X account now show up as one result.</p>
+<div class="nine">
+  <div class="panel sr"><div class="q mono">trader a<i></i></div>
+    <div class="hit on"><span class="ava a1"></span><div><b>Trader A</b><div class="mono muted">@trader_a · 3 wallets</div></div></div>
+    <div class="hit"><span class="ava a2"></span><div><b>Trader A</b><div class="mono muted">@another_a · 1 wallet</div></div></div>
+    <div class="cap muted">same name, different account: kept apart</div></div>
+  <div class="arrow">→</div>
+  <div class="panel tv"><div class="th"><span class="ava a1 big"></span><div><b>Trader A</b><div class="mono muted">@trader_a · 3 wallets</div></div></div>
+    <div class="tw"><span class="mono">AbC1…xYz9</span><span class="n"><b class="purple">4</b> strong · <b class="sand">2</b> possible</span><span class="bt">Open report</span></div><div class="tw"><span class="mono">DeF2…uVw3</span><span class="n"><b class="purple">1</b> strong · <b class="sand">0</b> possible</span><span class="bt">Open report</span></div><div class="tw"><span class="mono">GhJ3…kLm4</span><span class="n muted">not looked up yet</span><span class="bt">Look up</span></div><div class="cap muted">each wallet keeps its own lookup and report</div></div>
+</div>
+<div class="foot"><span>UNDERTHERUG.IO</span><span>EVIDENCE, NOT PROOF OF OWNERSHIP</span></div></body></html>

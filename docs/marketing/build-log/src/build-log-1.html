@@ -1,0 +1,44 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face { font-family: "Cabinet Grotesk"; src: url("CabinetGrotesk-Variable.woff2"); font-weight: 100 900; }
+@font-face { font-family: "Satoshi"; src: url("Satoshi-Variable.woff2"); font-weight: 300 900; }
+* { box-sizing: border-box; margin: 0; }
+html, body { width: 1600px; height: 900px; overflow: hidden; }
+body { background: radial-gradient(1100px 700px at 78% 45%, #1f1233 0%, #0b0a10 55%, #07080a 100%); color: #eeeff1;
+  font-family: "Satoshi", system-ui, sans-serif; padding: 72px 88px; position: relative; }
+.brand { display: flex; align-items: center; gap: 12px; font: 800 30px "Cabinet Grotesk"; letter-spacing: -.5px; }
+.brand i { font-style: normal; color: #9945ff; }
+.tag { position: absolute; top: 84px; right: 88px; font: 700 18px ui-monospace, Menlo, monospace; letter-spacing: 3px;
+  color: #b98bff; text-transform: uppercase; }
+h1 { font: 800 76px/1.02 "Cabinet Grotesk"; letter-spacing: -2px; margin-top: 52px; max-width: 1200px; }
+h1 em { font-style: normal; color: #9945ff; }
+.sub { font-size: 28px; color: #b7bbc4; margin-top: 18px; max-width: 1100px; line-height: 1.35; }
+.foot { position: absolute; bottom: 60px; left: 88px; right: 88px; display: flex; justify-content: space-between;
+  font: 600 18px ui-monospace, Menlo, monospace; letter-spacing: 3px; color: #828793; }
+.panel { background: rgba(22, 25, 32, .78); border: 1px solid rgba(255,255,255,.1); border-radius: 22px; }
+.mono { font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+.purple { color: #9945ff; } .sand { color: #d8b47a; } .ok { color: #3ccf8e; } .muted { color: #828793; }
+
+.flow { display: flex; align-items: center; gap: 26px; margin-top: 58px; }
+.box { padding: 30px 32px; width: 360px; } .box .k { font: 700 18px ui-monospace, Menlo, monospace; letter-spacing: 2px;
+  text-transform: uppercase; color: #b98bff; } .big { font-size: 38px; margin: 18px 0 12px; } .s { font-size: 20px; margin-top: 14px; line-height: 1.35; }
+.arrow { font-size: 54px; color: #9945ff; }
+.sig { display: grid; gap: 12px; width: 470px; } .row { padding: 15px 22px; display: flex; justify-content: space-between;
+  align-items: baseline; font-size: 23px; } .row span { font-size: 18px; }
+.band { display: flex; align-items: center; gap: 14px; font-size: 25px; margin-top: 18px; }
+.band i { width: 18px; height: 18px; border-radius: 50%; display: inline-block; }
+</style></head><body>
+<div class="brand"><svg viewBox="0 0 32 32" width="40" height="40"><mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="32" height="32"><rect width="32" height="32" fill="#fff"/><g fill="#000"><circle cx="12" cy="14.6" r="3.3"/><path d="M8.9 13C7.7 11.2 7.8 9.2 8.7 8C9.5 9.8 10.4 11 11.4 11.5Z"/><path d="M15.1 13C16.3 11.2 16.2 9.2 15.3 8C14.5 9.8 13.6 11 12.6 11.5Z"/><path d="M5.5 23.5C5.5 20.2 8.5 19.2 12 19.2S18.5 20.2 18.5 23.5Z"/></g></mask><path fill="#eeeff1" d="M5 7H21L30 16V22A3 3 0 0 1 27 25H5A3 3 0 0 1 2 22V10A3 3 0 0 1 5 7Z" mask="url(#m)"/><path d="M21 7L30 16H21Z" fill="#9945ff"/></svg><span>under<i>the</i>rug</span></div><div class="tag">Build log #1</div>
+<h1>One wallet in.<br><em>Every link explained.</em></h1>
+<div class="flow">
+  <div class="panel box w"><div class="k">Paste a wallet</div><div class="mono big">AbC1…xYz9</div>
+    <div class="muted s">its funding, transfers and trades</div></div>
+  <div class="arrow">→</div>
+  <div class="sig"><div class="panel row"><b>Funding</b><span class="muted">who paid for it</span></div><div class="panel row"><b>Back and forth</b><span class="muted">transfers both ways</span></div><div class="panel row"><b>Batch sends</b><span class="muted">split in the same minute</span></div><div class="panel row"><b>Same destination</b><span class="muted">profits land together</span></div><div class="panel row"><b>Trading in sync</b><span class="muted">same tokens, seconds apart</span></div></div>
+  <div class="arrow">→</div>
+  <div class="panel box r"><div class="k">Ranked, with proof</div>
+    <div class="band"><i style="background:#9945ff"></i>Strongly linked</div>
+    <div class="band"><i style="background:#b98bff;opacity:.6"></i>Possibly linked</div>
+    <div class="band"><i style="background:#555a64"></i>Weak</div>
+    <div class="muted s">every link opens its transactions on Solscan</div></div>
+</div>
+<div class="foot"><span>UNDERTHERUG.IO</span><span>EVIDENCE, NOT PROOF OF OWNERSHIP</span></div></body></html>
