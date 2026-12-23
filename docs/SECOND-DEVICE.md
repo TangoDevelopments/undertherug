@@ -17,14 +17,18 @@ first, then `cp -r` into the project folder. The stick must be readable by both 
 The full chat transcripts (405 MB) are on the Mac in `~/.claude/projects/`. They contain
 private wallets and possibly keys. `private/chats/` is the short, key-free version and is normally enough.
 
-## Setting up Windows (not done yet)
+## Setting up Windows (done 2026-12-23, except the image scripts in step 8)
 1. Install WSL2 with Ubuntu, and work inside it: the commands and scripts assume Mac/Linux.
 2. Clone https://github.com/TangoDevelopments/undertherug into the WSL home folder, then copy the private files in.
 3. `python3 -m venv .venv && .venv/bin/pip install -e '.[cards]' pytest` (Python 3.11+).
 4. API keys go in `~/.bashrc`, typed in by the owner: HELIUS_API_KEY, SOLSCAN_API_KEY, CMC_API_KEY, and when needed
    CABALSPY_API_KEY and ANTHROPIC_API_KEY. Put them above the "If not running interactively" lines, or scripts won't see
    them. Where the docs say `zsh -ic '...'`, use `bash -ic '...'`.
+   On the Windows device `~/.local/bin/set-api-key NAME` does this with a hidden prompt. ANTHROPIC_API_KEY is left out there
+   on purpose: Claude Code may pick it up and bill API credits instead of the Max plan.
 5. Make a new SSH key and add its public half to the server (server address: `private/memory/beta-deployment.md`).
+   On the Windows device it is `ssh undertherug` (`~/.ssh/config`); after a PC or WSL restart, run it once by hand in
+   Ubuntu and type the passphrase, then Claude can connect too.
 6. Set the repo's git name and no-reply email as on the Mac (`git config user.name` / `user.email`), so commits stay unsigned
    by a real name.
 7. Run the tests; the only failures should be the known ones in OPEN-ITEMS.
