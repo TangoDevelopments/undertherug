@@ -29,6 +29,8 @@ private wallets and possibly keys. `private/chats/` is the short, key-free versi
 5. Make a new SSH key and add its public half to the server (server address: `private/memory/beta-deployment.md`).
    On the Windows device it is `ssh undertherug` (`~/.ssh/config`); after a PC or WSL restart, run it once by hand in
    Ubuntu and type the passphrase, then Claude can connect too.
+   Add the same public key to GitHub (Settings > SSH keys) and use the SSH address, or pushing fails:
+   `git remote set-url origin git@github.com:TangoDevelopments/undertherug.git`. The passphrase step above unlocks both.
 6. Set the repo's git name and no-reply email as on the Mac (`git config user.name` / `user.email`), so commits stay unsigned
    by a real name.
 7. Run the tests; the only failures should be the known ones in OPEN-ITEMS.
@@ -36,6 +38,8 @@ private wallets and possibly keys. `private/chats/` is the short, key-free versi
    `design/brand/tools/x-banner-case-file.py`, `design/brand/tools/og-card-case-file.py`. `design/brand/tools/topng.sh` is Mac-only.
    The .html pages in docs/marketing/posts and design/brand/tools are generated: re-run the script beside them.
 9. Claude's memory notes are in `private/memory/`; what matters in them is also in the docs, so they need no setup.
+10. The owner prefers the Claude desktop app to the CLI on this device: Code tab, new session, Runs on > Other machines >
+    Ubuntu, folder `/home/tango/undertherug`. Not "Local": that runs on Windows, without this setup.
 
 Then ask a fresh Claude session what is live, what is open and how to deploy. Old chats may not appear in the app there; they
 are searchable files in `private/chats/`.
