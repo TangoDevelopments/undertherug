@@ -1,0 +1,42 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face { font-family: "Cabinet Grotesk"; src: url("CabinetGrotesk-Variable.woff2"); font-weight: 100 900; }
+@font-face { font-family: "Satoshi"; src: url("Satoshi-Variable.woff2"); font-weight: 300 900; }
+* { box-sizing: border-box; margin: 0; }
+html, body { width: 1600px; height: 900px; overflow: hidden; }
+body { background: radial-gradient(1100px 700px at 78% 45%, #1f1233 0%, #0b0a10 55%, #07080a 100%); color: #eeeff1;
+  font-family: "Satoshi", system-ui, sans-serif; padding: 72px 88px; position: relative; }
+.brand { display: flex; align-items: center; gap: 12px; font: 800 30px "Cabinet Grotesk"; letter-spacing: -.5px; }
+.brand i { font-style: normal; color: #9945ff; }
+.tag { position: absolute; top: 84px; right: 88px; font: 700 18px ui-monospace, Menlo, monospace; letter-spacing: 3px;
+  color: #b98bff; text-transform: uppercase; }
+h1 { font: 800 76px/1.02 "Cabinet Grotesk"; letter-spacing: -2px; margin-top: 52px; max-width: 1200px; }
+h1 em { font-style: normal; color: #9945ff; }
+.sub { font-size: 28px; color: #b7bbc4; margin-top: 18px; max-width: 1100px; line-height: 1.35; }
+.foot { position: absolute; bottom: 60px; left: 88px; right: 88px; display: flex; justify-content: space-between;
+  font: 600 18px ui-monospace, Menlo, monospace; letter-spacing: 3px; color: #828793; }
+.panel { background: rgba(22, 25, 32, .78); border: 1px solid rgba(255,255,255,.1); border-radius: 22px; }
+.mono { font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+.purple { color: #9945ff; } .sand { color: #d8b47a; } .ok { color: #3ccf8e; } .muted { color: #828793; }
+
+.tag { display: none; }
+h1 { margin-top: 34px; font-size: 64px; } .sub { font-size: 24px; margin-top: 10px; }
+.plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; margin-top: 34px; }
+.pc { padding: 28px 32px; position: relative; } .pc.feat { border: 2px solid #9945ff; background: rgba(40, 26, 66, .7); }
+.pop { position: absolute; top: -15px; left: 32px; background: #9945ff; color: #fff; font: 700 14px ui-monospace, Menlo, monospace;
+  letter-spacing: 2px; padding: 5px 12px; border-radius: 8px; }
+.nm { font: 800 30px "Cabinet Grotesk"; color: #b98bff; } .feat .nm { color: #eeeff1; }
+.pr { font: 800 60px/1.05 "Cabinet Grotesk"; margin-top: 6px; letter-spacing: -1px; } .pr span { font: 500 20px "Satoshi"; color: #828793; margin-left: 8px; letter-spacing: 0; }
+.tg { font-size: 19px; color: #b7bbc4; margin: 8px 0 16px; }
+ul { list-style: none; padding: 0; display: grid; gap: 10px; font-size: 19px; line-height: 1.3; }
+li { display: flex; gap: 12px; } li i { font-style: normal; color: #3ccf8e; font-weight: 800; width: 16px; flex: none; }
+li.no { color: #555a64; } li.no i { color: #555a64; }
+.soon { font: 700 12px ui-monospace, Menlo, monospace; letter-spacing: 1.5px; color: #d8b47a; border: 1px solid #d8b47a;
+  border-radius: 6px; padding: 2px 6px; margin-left: 6px; vertical-align: 2px; white-space: nowrap; }
+.note { font-size: 18px; color: #828793; margin-top: 22px; } .note b { color: #d8b47a; font-weight: 600; }
+.foot { bottom: 40px; }
+</style></head><body>
+<div class="brand"><svg viewBox="0 0 32 32" width="40" height="40"><mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="32" height="32"><rect width="32" height="32" fill="#fff"/><g fill="#000"><circle cx="12" cy="14.6" r="3.3"/><path d="M8.9 13C7.7 11.2 7.8 9.2 8.7 8C9.5 9.8 10.4 11 11.4 11.5Z"/><path d="M15.1 13C16.3 11.2 16.2 9.2 15.3 8C14.5 9.8 13.6 11 12.6 11.5Z"/><path d="M5.5 23.5C5.5 20.2 8.5 19.2 12 19.2S18.5 20.2 18.5 23.5Z"/></g></mask><path fill="#eeeff1" d="M5 7H21L30 16V22A3 3 0 0 1 27 25H5A3 3 0 0 1 2 22V10A3 3 0 0 1 5 7Z" mask="url(#m)"/><path d="M21 7L30 16H21Z" fill="#9945ff"/></svg><span>under<i>the</i>rug</span></div>
+<h1>Pick your <em>badge.</em></h1><p class="sub">From rookie to chief: fresher data, more lookups, sharper alerts.</p>
+<div class="plans"><div class="panel pc"><div class="nm">Rookie</div><div class="pr">Free<span></span></div><div class="tg">Start free: every scanned report, open anytime.</div><ul><li class=""><i>✓</i><span>Every scanned KOL report, as often as you like</span></li><li class=""><i>✓</i><span>Side wallets refreshed weekly</span></li><li class=""><i>✓</i><span>1 new lookup a day</span></li><li class=""><i>✓</i><span>2 watched clusters, buy alerts on site + Telegram</span></li><li class=""><i>✓</i><span>Export, private wallet names</span></li><li class=""><i>✓</i><span>Silent movers, 24 h delay</span></li></ul></div><div class="panel pc feat"><div class="pop">MOST POPULAR</div><div class="nm">Detective</div><div class="pr">$15<span>/ month</span></div><div class="tg">Stay current: daily data, every alert.</div><ul><li class=""><i>✓</i><span>Daily refresh, new wallets as they're funded</span></li><li class=""><i>✓</i><span>2 new lookups a day</span></li><li class=""><i>✓</i><span>5 watched clusters</span></li><li class=""><i>✓</i><span>Sell alerts and new-wallet alerts</span></li><li class=""><i>✓</i><span>Silent movers, live</span></li><li class=""><i>✓</i><span>Everything in Rookie</span></li></ul></div><div class="panel pc"><div class="nm">Chief</div><div class="pr">$45<span>/ month</span></div><div class="tg">Everything in Detective, at full speed.</div><ul><li class=""><i>✓</i><span>10 new lookups a day, front of the queue</span></li><li class=""><i>✓</i><span>20 watched clusters</span></li><li class=""><i>✓</i><span>All Detective features</span></li><li class=""><i>✓</i><span>Sherlock: AI alerts for unusual activity <span class="soon">SOON</span></span></li></ul></div></div>
+<div class="note"><b>Founding testers:</b> Detective free for 3 months, then $9/month locked in. Monthly billing.</div>
+<div class="foot"><span>UNDERTHERUG.IO</span><span>EVIDENCE, NOT PROOF OF OWNERSHIP · NOT FINANCIAL ADVICE</span></div></body></html>

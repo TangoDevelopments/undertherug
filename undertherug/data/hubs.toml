@@ -1,0 +1,44 @@
+# Known hubs: never treated as a link between wallets. Labels are public, probabilistic, and
+# MUST be re-verified (Solscan/Helius labels) before relying on them. Add freely; this list is a seed.
+#
+# [programs.*]  -> program ids. A tx invoking a DEX program is treated as a trade, not a funding transfer.
+# [accounts.*]  -> wallet addresses that are infrastructure (CEX hot wallets, tip/fee accounts, bridges).
+
+[programs.dex]
+"JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4" = "Jupiter v6"
+"675kPX9MHTjS2zt1qfr1NYHuzeLXfQM9H24wFSUt1Mp8" = "Raydium AMM v4"
+"CPMMoo8L3F4NbTegBCKVNunggL7H1ZpdTHKxQB5qKP1C" = "Raydium CPMM"
+"CAMMCzo5YL8w4VFF8KVHrK22GGUsp5VTaW7grrKgrWqK" = "Raydium CLMM"
+"whirLbMiicVdio4qvUfM5KAg6Ct8VwpYzGff3uctyCc" = "Orca Whirlpools"
+"LBUZKhRxPF3XUpBCjp4YzTKgLccjZhTSDM9YuVaPwxo" = "Meteora DLMM"
+"6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P" = "Pump.fun"
+"pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA" = "PumpSwap AMM"
+"HpNfyc2Saw7RKkQd8nEL4khUcuPhQ7WwY1B2qjx8jxFq" = "PancakeSwap CLMM (seen live 2026-12-04, Helius source PANCAKESWAP)"
+
+[programs.bridge]
+"worm2ZoG2kUd4vFXhvjh93UUH596ayRfgQ2MgjNMTth" = "Wormhole core"
+"wormDTUJ6AWPNvk59vGQbDvGJmqbDTdgWgAqcLBCgUb" = "Wormhole token bridge"
+
+[accounts.jito_tip]
+"96gYZGLnJYVFmbjzopPSU6QiEV5fGqZNyN9nmNhvrZU5" = "Jito tip"
+"HFqU5x63VTqvQss8hp11i4wVV8bD44PvwucfZ2bU7gRe" = "Jito tip"
+"Cw8CFyM9FkoMi7K7Crf6HNQqf4uEMzpKw6QNghXLvLkY" = "Jito tip"
+"ADaUMid9yfUytqMBgopwjb2DTLSokTSzL1zt6iGPaS49" = "Jito tip"
+"DfXygSm4jCyNCybVYYK6DwvWqjKee8pbDmJGcLWNDXjh" = "Jito tip"
+"ADuUkR4vqLUMWXxW9gh6D6L8pMSawimctcNZ5pGwDcEt" = "Jito tip"
+"DttWaMuVvTiduZRnguLF7jNxTgiMBZ1hyAumKUiL2KRL" = "Jito tip"
+"3AVi9Tg9Uo68tJfuvoKvqKNWKkC5wPdSSdeBnizKZ6jT" = "Jito tip"
+
+[accounts.protocol_fee]
+"CebN5WGQ4jvEPvsVU4EoHEpgzq1VV7AbicfhtW4xC9iM" = "Pump.fun fee recipient (verify)"
+
+[accounts.service]
+"GachaNgyXTU3zFogQ8Z5jR2BLXs8215X2AtEH18VxJq3" = "Gacha (service; owner-confirmed not linked to Cooker, 24 senders)"
+
+[accounts.cex]
+"5tzFkiKscXHK5ZXCGbXZxdw7gTjjD1mBwuoFbhUvuAi9" = "Binance hot wallet (verify)"
+"9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM" = "Binance hot wallet 2 (verify)"
+"H8sMJSCQxfKiFTCfDR3DUMLPwcRbM61LGFJ8N4dK3WjS" = "Coinbase hot wallet (verify)"
+"GJRs4FwHtemZ5ZE9x3FNvJ8TMwitKTh21yxdRPqn7npE" = "Coinbase hot wallet 2 (verify)"
+"5VCwKtCXgCJ6kit5FybXjvriW3xELsFDhYrPSqtJNmcD" = "OKX hot wallet (verify)"
+"FWznbcNXWQuHTawe9RxvQ2LdCENssh12dsznf4RiouN5" = "Kraken hot wallet (verify)"

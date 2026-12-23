@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Store A: The Evidence Locker (merch)</title>
+<link rel="stylesheet" href="store.css">
+<style>
+.hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; padding: 56px 0 34px; align-items: end; }
+h1 { font: 800 92px/.86 var(--display); letter-spacing: -.045em; text-transform: uppercase; margin: 16px 0 20px; }
+h1 b { color: var(--accent); }
+.lead { color: var(--text-2); font-size: 18px; max-width: 31em; margin: 0; }
+.memo { padding: 20px 22px 18px; transform: rotate(1.2deg); max-width: 380px; justify-self: end; }
+.memo .clip { left: 28px; }
+.memo p { margin: 6px 0 0; font-size: 14px; color: var(--ink-2); }
+.memo .typed { font-size: 12px; color: var(--ink-2); letter-spacing: .06em; }
+.memo .stamp { position: absolute; right: -14px; bottom: -18px; }
+
+.shelf { display: grid; grid-template-columns: 1fr 330px; gap: 34px; align-items: start; margin-top: 18px; }
+.filters { display: flex; gap: 26px; border-bottom: 1px solid var(--line); margin-bottom: 30px; font: 700 12px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.filters a { padding: 12px 0; } .filters a.on { color: var(--text); box-shadow: 0 2px 0 var(--sand); }
+.filters .sort { margin-left: auto; color: var(--text-2); }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px 26px; }
+
+/* evidence bag: a clear bag with a red seal strip, item inside, manila tag below */
+.bag { position: relative; }
+.bag .pouch { background: linear-gradient(160deg, rgba(241,236,226,.08), rgba(241,236,226,.025)); border: 1px solid rgba(241,236,226,.16); border-radius: 4px;
+  padding: 34px 18px 18px; position: relative; aspect-ratio: 1 / 1.02; display: grid; place-items: center; overflow: hidden; }
+.bag .pouch::before { content: "EVIDENCE · DO NOT OPEN · EVIDENCE · DO NOT OPEN"; position: absolute; left: 0; right: 0; top: 0; height: 22px; background: var(--pen);
+  color: rgba(255,255,255,.85); font: 700 9px/22px var(--mono); letter-spacing: .22em; white-space: nowrap; overflow: hidden; padding-left: 10px; }
+.bag .pouch::after { content: ""; position: absolute; inset: 22px 0 0; background: linear-gradient(115deg, transparent 40%, rgba(255,255,255,.07) 48%, transparent 56%); pointer-events: none; }
+.bag svg.item { width: 82%; height: auto; filter: drop-shadow(0 18px 18px rgba(0,0,0,.5)); }
+.bag .tag { margin: -16px 14px 0; padding: 12px 14px 12px; transform: rotate(-1deg); background: #d8c49c; color: var(--ink); border-radius: 2px; position: relative; z-index: 2;
+  box-shadow: 0 14px 26px -16px #000; }
+.bag:nth-child(even) .tag { transform: rotate(.9deg); }
+.bag .tag .slot { position: absolute; left: 50%; top: 6px; width: 22px; height: 5px; margin-left: -11px; background: var(--bg); border-radius: 1px; }
+.bag .tag .ex { font: 700 10px var(--mono); letter-spacing: .14em; color: #6b5a3c; margin-top: 4px; }
+.bag .tag h4 { font: 800 20px/1.05 var(--display); margin: 3px 0 2px; letter-spacing: -.01em; }
+.bag .tag .row { display: flex; justify-content: space-between; align-items: end; font: 500 12px var(--mono); color: #5d4f37; margin-top: 8px; }
+.bag .tag .price { font: 800 19px var(--display); color: var(--ink); }
+.bag .stamp { position: absolute; top: 40px; right: 12px; z-index: 3; }
+.bag.sold .pouch svg.item { opacity: .35; }
+.bag .add { position: absolute; right: 14px; bottom: 12px; z-index: 3; font: 700 11px var(--mono); letter-spacing: .1em; text-transform: uppercase; background: var(--ink); color: var(--paper); padding: 6px 9px; border-radius: 2px; }
+
+/* property receipt (the cart) */
+.receipt { position: sticky; top: 24px; padding: 24px 22px 22px; transform: rotate(-.5deg); }
+.receipt .clip { right: 30px; }
+.receipt h3 { font: 800 24px/1 var(--display); margin: 4px 0 2px; text-transform: uppercase; letter-spacing: -.01em; }
+.receipt .typed.s { font-size: 11.5px; color: var(--ink-2); letter-spacing: .06em; }
+.line { display: grid; grid-template-columns: 44px 1fr auto; gap: 10px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--rule); font-size: 14px; }
+.line .th { width: 44px; height: 44px; background: var(--paper-2); border-radius: 2px; display: grid; place-items: center; }
+.line .th svg { width: 36px; } .line small { display: block; color: var(--ink-2); font: 500 11.5px var(--mono); }
+.line b { font: 700 13px var(--mono); }
+.sum { font: 500 13px var(--mono); color: var(--ink-2); display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; margin: 12px 0 14px; }
+.sum b { color: var(--ink); } .sum .t { font: 800 22px var(--display); color: var(--ink); } .sum .disc { color: var(--stamp); }
+.coins { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border: 1.5px solid var(--ink); border-radius: 3px; margin-bottom: 12px; overflow: hidden; }
+.coins span { padding: 8px 0; text-align: center; font: 700 12px var(--mono); letter-spacing: .08em; }
+.coins span.on { background: var(--ink); color: var(--paper); }
+.receipt .fine { font: 500 11px/1.45 var(--mono); color: var(--ink-2); margin: 12px 0 0; }
+.receipt .stamp { position: absolute; left: 18px; bottom: 74px; }
+.strip { margin-top: 60px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); display: grid; grid-template-columns: repeat(4, 1fr); }
+.strip div { padding: 20px 18px; border-right: 1px solid var(--line); } .strip div:last-child { border-right: 0; }
+.strip b { display: block; font: 700 11px var(--mono); letter-spacing: .14em; color: var(--sand); text-transform: uppercase; margin-bottom: 6px; }
+.strip span { font: 700 17px/1.2 var(--display); }
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+  <symbol id="mark" viewBox="0 0 32 32"><mask id="mm" maskUnits="userSpaceOnUse" x="0" y="0" width="32" height="32"><rect width="32" height="32" fill="#fff"/><g fill="#000"><circle cx="12" cy="14" r="3.2"/><path d="M9.3 12.2C8.3 10.6 8.4 9 9.2 8C9.8 9.6 10.6 10.6 11.4 11.2Z"/><path d="M14.7 12.2C15.7 10.6 15.6 9 14.8 8C14.2 9.6 13.4 10.6 12.6 11.2Z"/><path d="M6 23C6 20 8.7 19 12 19S18 20 18 23Z"/></g></mask><path d="M5 7H21L30 16V22A3 3 0 0 1 27 25H5A3 3 0 0 1 2 22V10A3 3 0 0 1 5 7Z" fill="currentColor" mask="url(#mm)"/><path d="M21 7L30 16H21Z" fill="#9945ff"/></symbol>
+  <!-- tee -->
+  <symbol id="tee" viewBox="0 0 200 200"><path d="M62 22 L82 16 Q100 30 118 16 L138 22 L182 52 L164 84 L146 74 L146 184 L54 184 L54 74 L36 84 L18 52 Z" fill="#1b1917" stroke="#2c2925" stroke-width="2"/><path d="M82 16 Q100 34 118 16" fill="none" stroke="#3a362f" stroke-width="3"/></symbol>
+  <!-- hoodie -->
+  <symbol id="hood" viewBox="0 0 200 200"><path d="M70 26 Q100 2 130 26 L140 32 L182 66 L170 150 L152 146 L150 186 L50 186 L48 146 L30 150 L18 66 L60 32 Z" fill="#e2dbcc" stroke="#c9c0ad" stroke-width="2"/><path d="M72 30 Q100 66 128 30 Q100 12 72 30 Z" fill="#cfc6b3"/><rect x="72" y="128" width="56" height="30" fill="#d6ceba" rx="2"/><line x1="92" y1="60" x2="90" y2="92" stroke="#b5ab95" stroke-width="2"/><line x1="108" y1="60" x2="110" y2="92" stroke="#b5ab95" stroke-width="2"/></symbol>
+</defs></svg>
+
+<div class="wrap">
+  <nav class="top"><a class="logo" href="#"><svg style="color:#f1ece2"><use href="#mark"/></svg><b class="wm">under<span>the</span>rug</b></a><span class="case">Evidence Locker · Merch</span>
+    <span class="r"><a href="#">Lookups</a><a href="#">Sherlock</a><a href="#">KOLs</a><a class="on" href="#">Locker</a><span class="tab">Receipt <span class="n">3</span></span></span></nav>
+
+  <section class="hero">
+    <div><span class="k">Exhibit B · Merch</span>
+      <h1>The evidence<br><b>locker.</b></h1>
+      <p class="lead">Gear for people who check the wallet before they buy the coin. Every piece is bagged, tagged and shipped worldwide. <mark>Pay in USDC or SOL</mark>, same as your plan.</p></div>
+    <div class="paper memo"><span class="clip"></span>
+      <span class="typed">MEMO · FROM THE DESK</span>
+      <p><b style="color:var(--ink)">Detectives and Chiefs get 15% off.</b> Signed in with a paid plan? The discount is already on your receipt.</p>
+      <span class="stamp sm">Drop 01<small>Winter run</small></span></div>
+  </section>
+
+  <div class="filters"><a class="on" href="#">All exhibits (8)</a><a href="#">Wear</a><a href="#">Desk</a><a href="#">Stickers</a><a href="#">Bundles</a><span class="sort">Sort: newest ↓</span></div>
+
+  <div class="shelf">
+    <div class="grid">
+      <!-- 1 tee -->
+      <div class="bag"><div class="pouch">
+        <svg class="item" viewBox="0 0 200 200"><use href="#tee"/><g transform="translate(78 70) scale(1.4)" style="color:#f1ece2"><use href="#mark" width="32" height="32"/></g><text x="100" y="134" text-anchor="middle" font-family="Cabinet Grotesk" font-weight="800" font-size="15" fill="#f1ece2">LIFT THE RUG</text></svg>
+        <span class="stamp light">New</span></div>
+        <div class="tag"><span class="slot"></span><div class="ex">EXHIBIT 01 · WEAR</div><h4>Lift the Rug tee</h4>
+          <div class="row"><span>Heavyweight · S–XXL</span><span class="price">$32</span></div></div></div>
+      <!-- 2 hoodie -->
+      <div class="bag"><div class="pouch">
+        <svg class="item" viewBox="0 0 200 200"><use href="#hood"/><text x="100" y="112" text-anchor="middle" font-family="ui-monospace,Menlo" font-weight="700" font-size="7.6" fill="#6f27d6" letter-spacing=".6">STRONGLY LINKED</text><text x="100" y="122" text-anchor="middle" font-family="ui-monospace,Menlo" font-weight="700" font-size="7.6" fill="#6f27d6" letter-spacing=".6">ON-CHAIN</text></svg></div>
+        <div class="tag"><span class="slot"></span><div class="ex">EXHIBIT 02 · WEAR</div><h4>Strongly Linked hoodie</h4>
+          <div class="row"><span>Bone · S–XXL</span><span class="price">$58</span></div></div></div>
+      <!-- 3 sticker sheet -->
+      <div class="bag"><div class="pouch">
+        <svg class="item" viewBox="0 0 200 200"><rect x="26" y="20" width="148" height="164" rx="3" fill="#ebe5d8"/>
+          <g transform="rotate(-8 64 60)"><rect x="40" y="36" width="50" height="50" rx="2" fill="#161411"/><g transform="translate(50 46) scale(.95)" style="color:#f1ece2"><use href="#mark" width="32" height="32"/></g></g>
+          <g transform="rotate(10 136 58)"><rect x="104" y="40" width="64" height="30" rx="2" fill="none" stroke="#6f27d6" stroke-width="3"/><text x="136" y="61" text-anchor="middle" font-family="Cabinet Grotesk" font-weight="800" font-size="13" fill="#6f27d6">LINKED</text></g>
+          <g transform="rotate(-5 100 120)"><rect x="40" y="104" width="120" height="26" fill="#c8453a"/><text x="100" y="121" text-anchor="middle" font-family="ui-monospace,Menlo" font-weight="700" font-size="9" fill="#fff" letter-spacing="1">NOT EXIT LIQUIDITY</text></g>
+          <g transform="rotate(6 70 160)"><rect x="42" y="142" width="56" height="34" fill="#d8b47a"/><text x="70" y="163" text-anchor="middle" font-family="Cabinet Grotesk" font-weight="800" font-size="11" fill="#161411">E1 · SUBJECT</text></g>
+          <g transform="rotate(-9 138 160)"><rect x="112" y="140" width="50" height="40" fill="#161411"/><rect x="114" y="142" width="46" height="36" fill="none" stroke="#9945ff" stroke-width="2"/><text x="137" y="164" text-anchor="middle" font-family="Cabinet Grotesk" font-weight="800" font-size="10" fill="#b98bff">DYOR</text></g></svg>
+        <span class="stamp light">Best seller</span></div>
+        <div class="tag"><span class="slot"></span><div class="ex">EXHIBIT 03 · STICKERS</div><h4>Evidence sticker sheet</h4>
+          <div class="row"><span>5 die-cut · matte</span><span class="price">$8</span></div></div></div>
+      <!-- 4 notebook -->
+      <div class="bag"><div class="pouch">
+        <svg class="item" viewBox="0 0 200 200"><rect x="40" y="18" width="124" height="168" rx="3" fill="#cbb48a"/><rect x="40" y="18" width="14" height="168" fill="#b59c70"/>
+          <rect x="66" y="44" width="84" height="40" fill="#ebe5d8"/><text x="108" y="60" text-anchor="middle" font-family="ui-monospace,Menlo" font-weight="700" font-size="7" fill="#5f584d" letter-spacing="1">CASE FILE No.</text><line x1="78" y1="74" x2="138" y2="74" stroke="#5f584d"/>
+          <g transform="rotate(-12 108 132)"><rect x="72" y="116" width="72" height="30" rx="3" fill="none" stroke="#6f27d6" stroke-width="3"/><text x="108" y="136" text-anchor="middle" font-family="Cabinet Grotesk" font-weight="800" font-size="12" fill="#6f27d6">CONFIDENTIAL</text></g></svg></div>
+        <div class="tag"><span class="slot"></span><div class="ex">EXHIBIT 04 · DESK</div><h4>Case File notebook</h4>
+          <div class="row"><span>A5 · dot-free grid</span><span class="price">$18</span></div></div></div>
+      <!-- 5 rubber stamp -->
+      <div class="bag"><div class="pouch">
+        <svg class="item" viewBox="0 0 200 200"><rect x="74" y="24" width="52" height="62" rx="6" fill="#7a5532"/><rect x="60" y="84" width="80" height="22" rx="2" fill="#5c3f24"/><rect x="56" y="106" width="88" height="12" fill="#2b2622"/>
+          <g transform="rotate(-8 100 156)"><rect x="46" y="136" width="108" height="38" rx="4" fill="none" stroke="#6f27d6" stroke-width="3.5" opacity=".9"/><text x="100" y="162" text-anchor="middle" font-family="Cabinet Grotesk" font-weight="800" font-size="18" fill="#6f27d6" opacity=".9">STRONG</text></g></svg>
+        <span class="stamp light">Last 12</span></div>
+        <div class="tag"><span class="slot"></span><div class="ex">EXHIBIT 05 · DESK</div><h4>The "STRONG" stamp</h4>
+          <div class="row"><span>Beech + purple ink</span><span class="price">$24</span></div></div></div>
+      <!-- 6 desk mat -->
+      <div class="bag"><div class="pouch">
+        <svg class="item" viewBox="0 0 200 200"><rect x="8" y="56" width="184" height="96" rx="5" fill="#2a2018"/>
+          <g stroke="#c8453a" stroke-width="1.4"><line x1="100" y1="104" x2="44" y2="80"/><line x1="100" y1="104" x2="156" y2="78"/><line x1="100" y1="104" x2="50" y2="134"/><line x1="100" y1="104" x2="150" y2="132"/><line x1="156" y1="78" x2="150" y2="132"/></g>
+          <rect x="86" y="88" width="28" height="32" fill="#ebe5d8"/><rect x="90" y="92" width="20" height="18" fill="#161411"/>
+          <rect x="34" y="72" width="20" height="16" fill="#ebe5d8"/><rect x="146" y="70" width="20" height="16" fill="#d8b47a"/><rect x="40" y="126" width="20" height="16" fill="#ebe5d8"/><rect x="140" y="124" width="20" height="16" fill="#ebe5d8"/>
+          <rect x="70" y="64" width="8" height="8" fill="#9945ff"/><rect x="124" y="136" width="8" height="8" fill="#9945ff"/></svg></div>
+        <div class="tag"><span class="slot"></span><div class="ex">EXHIBIT 06 · DESK</div><h4>Investigation board mat</h4>
+          <div class="row"><span>90 × 40 cm · cork print</span><span class="price">$29</span></div></div></div>
+      <!-- 7 cap -->
+      <div class="bag sold"><div class="pouch">
+        <svg class="item" viewBox="0 0 200 200"><path d="M42 120 Q44 54 100 50 Q156 54 158 120 Z" fill="#1b1917" stroke="#2c2925" stroke-width="2"/><path d="M40 118 L182 118 Q178 136 140 136 L40 128 Z" fill="#141210"/><text x="100" y="98" text-anchor="middle" font-family="Cabinet Grotesk" font-weight="800" font-size="14" fill="#d8b47a">DYOR</text></svg>
+        <span class="stamp light red">Sold out</span></div>
+        <div class="tag"><span class="slot"></span><div class="ex">EXHIBIT 07 · WEAR</div><h4>DYOR cap</h4>
+          <div class="row"><span>Restock: Drop 02</span><span class="price redline">$26</span></div></div></div>
+      <!-- 8 bundle -->
+      <div class="bag"><div class="pouch">
+        <svg class="item" viewBox="0 0 200 200"><rect x="24" y="44" width="152" height="120" rx="3" fill="#cbb48a"/><path d="M24 44 L60 44 L68 34 L110 34 L118 44" fill="#d8c49c"/>
+          <rect x="44" y="64" width="62" height="78" fill="#ebe5d8" transform="rotate(-5 75 103)"/><rect x="96" y="70" width="60" height="60" fill="#161411" transform="rotate(6 126 100)"/>
+          <g transform="rotate(-10 120 140)"><rect x="80" y="128" width="84" height="26" rx="3" fill="none" stroke="#6f27d6" stroke-width="3"/><text x="122" y="146" text-anchor="middle" font-family="Cabinet Grotesk" font-weight="800" font-size="12" fill="#6f27d6">CASE CLOSED</text></g></svg>
+        <span class="stamp light brass" style="color:var(--sand)">Save $14</span></div>
+        <div class="tag"><span class="slot"></span><div class="ex">EXHIBIT 08 · BUNDLE</div><h4>The whole case</h4>
+          <div class="row"><span>Tee + sheet + notebook + stamp</span><span class="price">$68</span></div></div></div>
+    </div>
+
+    <!-- the cart: a property receipt -->
+    <aside class="paper receipt"><span class="clip"></span>
+      <span class="typed s">PROPERTY RECEIPT · No. 0417</span>
+      <h3>Your bag</h3>
+      <hr class="dash">
+      <div class="line"><span class="th"><svg viewBox="0 0 200 200"><use href="#tee"/></svg></span><span>Lift the Rug tee<small>EX 01 · Black · L · ×1</small></span><b>$32.00</b></div>
+      <div class="line"><span class="th"><svg viewBox="0 0 200 200"><use href="#hood"/></svg></span><span>Strongly Linked hoodie<small>EX 02 · Bone · M · ×1</small></span><b>$58.00</b></div>
+      <div class="line"><span class="th" style="background:#ebe5d8"><svg viewBox="0 0 50 50"><rect x="8" y="8" width="34" height="34" fill="#161411"/></svg></span><span>Evidence sticker sheet<small>EX 03 · ×2</small></span><b>$16.00</b></div>
+      <div class="sum"><span>Subtotal</span><b>$106.00</b><span class="disc">Detective −15%</span><b class="disc">−$15.90</b><span>Shipping (worldwide)</span><b>$9.00</b><span style="margin-top:6px">Total</span><span class="t" style="margin-top:2px">$99.10</span></div>
+      <div class="coins"><span class="on">USDC</span><span>SOL ≈ 1.60*</span></div>
+      <a class="btn full" href="#">Pay with Solana Pay →</a>
+      <p class="fine">Ships in 5–7 days from a print partner. Your address goes to the printer only, never with your wallet. *SOL at today's price.</p>
+    </aside>
+  </div>
+
+  <div class="strip"><div><b>Paid on-chain</b><span>USDC or SOL, one QR, any wallet</span></div><div><b>Private</b><span>Shipping address never stored next to your wallet</span></div><div><b>Plan perk</b><span>Detective and Chief: 15% off every drop</span></div><div><b>Drops</b><span>Small runs. When it's gone, it's stamped</span></div></div>
+  <div class="footer"><span>undertherug.io / locker</span><span>Mockup A · merch shop · prices illustrative</span></div>
+</div>
+<span class="mock-label">MOCKUP A · THE EVIDENCE LOCKER (merch)</span>
+</body></html>

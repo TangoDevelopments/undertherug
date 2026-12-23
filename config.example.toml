@@ -1,0 +1,111 @@
+# Copy to config.local.toml and edit. Every key is optional; defaults live in undertherug/config.py.
+# API keys are read from the environment (HELIUS_API_KEY), never from this file.
+
+[collect]
+window_days = 90          # only look at this much history per wallet (0 = unlimited)
+max_txs_per_wallet = 1000 # hard cap on transactions fetched per non-target wallet
+target_max_txs = 3000     # deeper history for the lookup target (active traders burn 1000 fast)
+page_size = 100           # Helius enhanced API max is 100
+max_api_calls = 200       # hard cap per lookup, across all wallets
+cache_max_age_hours = 6   # cached histories newer than this are reused with no API calls; older ones topped up
+hub_max_age_days = 30     # cached hubs (past the degree cap) reused this long without a top-up
+target_window_min_txs = 500  # the target keeps at least this many newest txs, then window_days
+window_min_txs = 200      # always keep a wallet's newest N txs, however old (dormant wallets), then apply window_days
+fetch_workers = 6         # wallets fetched at the same time
+busy_first_page_days = 3  # target is busy if its newest 100 txs span less than this
+busy_target_max_txs = 1000  # full-history cap for a busy target (the scans cover older transfers)
+busy_extra_calls = 50     # extra API calls for a busy target
+deep_max_calls_with_year = 40  # deep scan calls when the year scan runs (finds memecoin bag transfers)
+deep_transfers = "busy"   # transfers-only scan past target_max_txs: "busy" | "always" | "never"
+deep_window_days = 365    # how far back the deep scan goes
+deep_max_calls = 40       # API calls the deep scan may use (out of max_api_calls)
+deep_min_usd = 1000       # keep deep-scan transfers worth at least this (stablecoins exact; SOL via sol_usd)
+sol_usd = 0               # SOL price for the cut (or --sol-price); 0 = unset: SOL kept above min_funding_sol
+year_scan = "busy"        # Solscan finds large legs over a year, Helius parses them: "busy" | "always" | "never"
+year_window_days = 365
+year_min_sol = 5.0        # SOL/wSOL legs at least this big (when sol_usd is 0; else deep_min_usd / sol_usd)
+year_parse_workers = 3    # concurrent Helius parse calls
+year_max_parse_calls = 120  # Helius parse calls (100 txs each), out of max_api_calls
+recent_scan = "busy"      # with Solscan: replaces the deep scan (parallel pages): "busy" | "always" | "never"
+recent_window_days = 30
+recent_max_solscan_calls = 400
+recent_max_parse_calls = 60
+deep_max_calls_with_recent = 20  # short Helius cross-check beside it (Solscan's index misses some transfers)
+year_pool_min_rows = 300  # counterparty with this many large legs both ways = trading pool: not parsed
+
+[graph]
+max_hops = 2
+max_nodes = 60
+max_counterparties_per_node = 25  # expand only the top-N funding counterparties by SOL
+profile_leaves = true             # fetch history of max-hop wallets (freshness), but don't expand them
+
+[filters]
+dust_sol = 0.001          # transfers below this are ignored (address poisoning)
+dust_token_amount = 0.00001  # token transfers below this many units are dust (pump-token pings)
+min_funding_sol = 0.01    # smallest transfer treated as a funding link
+degree_cap = 200          # wallets with more unique counterparties are treated as hubs/bots
+rent_lamports = [890880, 2039280]  # exact rent-exempt amounts: 0-byte account, SPL token account
+fresh_rank = 3            # child counts as "fresh" if the funding tx is among its first N txs
+
+[links]
+max_direct_links = 200     # free: only profile_direct_links of them are fetched
+profile_direct_links = 10
+light_profile_links = 50    # quick profile (newest 100 txs, 1 call) for the other direct counterparties
+light_service_min = 50      # 50+ different wallets in its newest 100 txs = exchange/payout-like: dropped   # fetch top-N direct counterparties so the degree cap can apply
+sweep_dest_fetch = 20       # fetch top-N target destinations (shared sweeps + deposit-address checks)
+max_sweep_members = 25
+sweep_share = 0.5           # share of a wallet's outbound SOL to one address that counts as sweep-like
+forward_to_hub_share = 0.5  # destination forwarding this share to a CEX = likely deposit address
+sink_max_out_share = 0.25   # sweep destinations must be sinks: outbound SOL <= this share of inbound
+deposit_forward_share = 0.8 # deposit address = forwards >= this share of its main inflow to one hub
+deposit_max_trades = 0            # a deposit address never trades
+deposit_collector_min_senders = 20  # ...or to a collector that gathers that asset from this many wallets
+sweep_member_fetch = 8      # per destination: fetch top-N other senders to drop service/payout wallets
+min_value_token_amount = 1.0  # stablecoin transfers from OTHER wallets into a deposit must be >= this
+# value_mints = [...]       # stablecoins/wSOL treated as value from any sender (default: USDC, USDT, USD1, wSOL)
+relay_window_min = 30       # SOL in, ~same SOL out within this many minutes = relay (pass-through) episode
+relay_tolerance_pct = 0.01  # amounts match within max(pct of amount, tolerance_sol)
+relay_tolerance_sol = 0.002
+
+[scoring]                   # see config.py ScoringConfig for every weight
+fund_unknown_fresh_penalty = 10  # funding counts less when the receiver's freshness is unknown
+bag_base = 10               # one-way sends of 2+ different tokens (bag moving)
+dist_base = 15              # batch send: target sends one token to 2-15 wallets within dist_window_min (60)
+co_base = 25                # co-trading on 3 tokens; +co_step per extra token, +10 for 2+ same-slot tokens, cap 40
+co_copy_penalty = 10        # copy-trader-like co-trading counts against the link
+likely_min = 60             # band thresholds (score 0-100)
+possible_min = 25
+deposit_repeated = 25       # >= 2 payments into the same deposit address as the target
+deposit_single = 12         # one payment: weak on its own
+direct_bidir_base = 25      # transfers both ways
+independent_family_bonus = 10
+
+[solscan]                   # key from the SOLSCAN_API_KEY env var, never from this file (paid plan needed)
+workers = 10                # concurrent page requests
+max_calls = 300             # Solscan calls per lookup
+
+[cotrade]                   # co-trading: same token, same side, within window_s of the target, 3+ tokens
+window_s = 30
+min_tokens = 3              # 0 switches co-trading off
+copy_after_share = 0.9      # this share of matches lagging the target, none in its slot = copy-trader-like
+max_candidates = 200
+max_pages = 5               # history pages per candidate to reach back to the target's trading window
+
+[activity]                  # labels beside the score (never part of it): active / holding / dormant / empty / pass-through
+active_days = 30            # traded within this many days = active
+empty_min_usd = 100         # empty = balance below max(this, empty_share x target's balance)
+empty_share = 0.01          # so "empty" scales with the target
+empty_min_usd_busy = 500    # floor for a busy target (KOL): $69 is empty for Cooker
+sol_usd = 0                 # manual SOL price override for balances (0 = live CoinMarketCap price)
+pass_through_max_txs = 20   # never traded, few txs, sent on >= pass_through_out_share = pass-through
+pass_through_out_share = 0.8
+
+[prices]                    # live SOL price; key from the CMC_API_KEY env var, never from this file
+source = "coinmarketcap"    # or "none"
+max_age_min = 10
+
+[helius]
+rpc_max_rps = 8.0           # standard RPC (balance checks), separate from the Enhanced API limit
+max_rps = 1.5               # Helius Enhanced API requests/s across threads (Free plan: 2/s; Developer: 10/s)
+base_url = "https://api.helius.xyz"
+timeout_s = 20

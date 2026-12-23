@@ -1,0 +1,46 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face { font-family: "Cabinet Grotesk"; src: url("CabinetGrotesk-Variable.woff2"); font-weight: 100 900; }
+@font-face { font-family: "Satoshi"; src: url("Satoshi-Variable.woff2"); font-weight: 300 900; }
+* { box-sizing: border-box; margin: 0; }
+html, body { width: 1600px; height: 900px; overflow: hidden; }
+body { background: radial-gradient(1100px 700px at 78% 45%, #1f1233 0%, #0b0a10 55%, #07080a 100%); color: #eeeff1;
+  font-family: "Satoshi", system-ui, sans-serif; padding: 72px 88px; position: relative; }
+.brand { display: flex; align-items: center; gap: 12px; font: 800 30px "Cabinet Grotesk"; letter-spacing: -.5px; }
+.brand i { font-style: normal; color: #9945ff; }
+.tag { position: absolute; top: 84px; right: 88px; font: 700 18px ui-monospace, Menlo, monospace; letter-spacing: 3px;
+  color: #b98bff; text-transform: uppercase; }
+h1 { font: 800 76px/1.02 "Cabinet Grotesk"; letter-spacing: -2px; margin-top: 52px; max-width: 1200px; }
+h1 em { font-style: normal; color: #9945ff; }
+.sub { font-size: 28px; color: #b7bbc4; margin-top: 18px; max-width: 1100px; line-height: 1.35; }
+.foot { position: absolute; bottom: 60px; left: 88px; right: 88px; display: flex; justify-content: space-between;
+  font: 600 18px ui-monospace, Menlo, monospace; letter-spacing: 3px; color: #828793; }
+.panel { background: rgba(22, 25, 32, .78); border: 1px solid rgba(255,255,255,.1); border-radius: 22px; }
+.mono { font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+.purple { color: #9945ff; } .sand { color: #d8b47a; } .ok { color: #3ccf8e; } .muted { color: #828793; }
+
+.th16 { display: grid; grid-template-columns: 640px 1fr; gap: 40px; margin-top: 40px; align-items: start; }
+.lk16 { padding: 30px 34px; } .bar16 { background: #101216; border: 1px solid rgba(255,255,255,.12); border-radius: 12px; padding: 12px 18px;
+  font-size: 21px; color: #b7bbc4; } .who16 { display: flex; gap: 16px; align-items: center; margin-top: 26px; font-size: 26px; }
+.who16 .mono { font-size: 18px; } .ava16 { width: 62px; height: 62px; border-radius: 50%; background: linear-gradient(135deg, #9945ff, #3b1b6e); }
+.h16 { font: 800 44px/1.05 "Cabinet Grotesk"; margin-top: 20px; letter-spacing: -1px; }
+.row16 { display: flex; gap: 20px; align-items: center; margin-top: 26px; font-size: 20px; }
+.btn16 { background: #9945ff; color: #fff; border-radius: 14px; padding: 14px 22px; font: 800 22px "Satoshi"; }
+.cd16 { display: grid; grid-template-columns: 330px 1fr; height: 380px; overflow: hidden; background: #07080a; }
+.cdl16 { padding: 30px 0 0 34px; font-size: 30px; } .brand16 { font: 800 22px "Cabinet Grotesk"; margin-bottom: 26px; } .brand16 i { font-style: normal; color: #b98bff; }
+.big16 { font: 800 60px "Cabinet Grotesk"; color: #b98bff; margin-top: 14px; white-space: nowrap; } .sm16 { font: 800 26px "Cabinet Grotesk"; white-space: nowrap; } .xs16 { font-size: 20px; margin-top: 8px; }
+.map16 { position: relative; background: radial-gradient(220px 220px at 50% 50%, rgba(153,69,255,.3), transparent 70%); }
+.map16 i { position: absolute; border-radius: 50%; } .map16 i.s { background: #9945ff; box-shadow: 0 0 12px #9945ff; } .map16 i.p { background: #d8b47a; }
+.mid16 { position: absolute; left: 216px; top: 156px; width: 60px; height: 60px; border-radius: 50%; background: #161920; border: 3px solid #eeeff1; }
+</style></head><body>
+<div class="brand"><svg viewBox="0 0 32 32" width="40" height="40"><mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="32" height="32"><rect width="32" height="32" fill="#fff"/><g fill="#000"><circle cx="12" cy="14.6" r="3.3"/><path d="M8.9 13C7.7 11.2 7.8 9.2 8.7 8C9.5 9.8 10.4 11 11.4 11.5Z"/><path d="M15.1 13C16.3 11.2 16.2 9.2 15.3 8C14.5 9.8 13.6 11 12.6 11.5Z"/><path d="M5.5 23.5C5.5 20.2 8.5 19.2 12 19.2S18.5 20.2 18.5 23.5Z"/></g></mask><path fill="#eeeff1" d="M5 7H21L30 16V22A3 3 0 0 1 27 25H5A3 3 0 0 1 2 22V10A3 3 0 0 1 5 7Z" mask="url(#m)"/><path d="M21 7L30 16H21Z" fill="#9945ff"/></svg><span>under<i>the</i>rug</span></div><div class="tag">Build log #16</div>
+<h1>Every report is <em>public</em>.</h1><p class="sub">Open any scanned wallet's report without signing in. Share the link: it shows its own card.</p>
+<div class="th16">
+  <div class="panel lk16"><div class="bar16 mono">undertherug.io/w/AbC1&hellip;xYz9</div>
+    <div class="who16"><span class="ava16"></span><div><b>Trader A</b><div class="mono muted">AbC1&hellip;xYz9</div></div></div>
+    <div class="h16"><span class="purple">12 wallets</span> strongly linked to Trader A.</div>
+    <div class="row16"><span class="btn16">&#9673; Watch Trader A</span><span class="muted">Sign up free to get alerts</span></div></div>
+  <div class="panel cd16"><div class="cdl16"><div class="brand16">under<i>the</i>rug</div><b>Trader A</b>
+    <div class="big16">12 wallets</div><div class="sm16">strongly linked on-chain</div><div class="muted xs16">+ 5 possible links</div></div>
+    <div class="map16"><i style="left:300px;top:60px;width:16px;height:16px" class="s"></i><i style="left:360px;top:120px;width:12px;height:12px" class="s"></i><i style="left:210px;top:40px;width:10px;height:10px" class="p"></i><i style="left:120px;top:90px;width:14px;height:14px" class="s"></i><i style="left:90px;top:170px;width:10px;height:10px" class="p"></i><i style="left:150px;top:250px;width:16px;height:16px" class="s"></i><i style="left:250px;top:270px;width:12px;height:12px" class="s"></i><i style="left:340px;top:230px;width:10px;height:10px" class="p"></i><i style="left:390px;top:180px;width:14px;height:14px" class="s"></i><i style="left:60px;top:230px;width:12px;height:12px" class="s"></i><i style="left:200px;top:300px;width:10px;height:10px" class="p"></i><i style="left:330px;top:300px;width:12px;height:12px" class="s"></i><span class="mid16"></span></div></div>
+</div>
+<div class="foot"><span>UNDERTHERUG.IO</span><span>EVIDENCE, NOT PROOF OF OWNERSHIP</span></div></body></html>

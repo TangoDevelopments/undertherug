@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "solscan": {
+      "type": "http",
+      "url": "https://public-mcp.solscan.io/mcp",
+      "headers": {
+        "Authorization": "Bearer ${SOLSCAN_API_KEY}"
+      }
+    }
+  }
+}

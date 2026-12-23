@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UnderTheRug as a store: three directions</title>
+<link rel="stylesheet" href="store.css">
+<style>
+h1 { font: 800 64px/.9 var(--display); letter-spacing: -.04em; text-transform: uppercase; margin: 14px 0 14px; }
+.lead { color: var(--text-2); max-width: 44em; margin: 0 0 34px; }
+.dirs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+.dir { padding: 16px 16px 18px; }
+.dir:nth-child(1) { transform: rotate(-.6deg); } .dir:nth-child(3) { transform: rotate(.5deg); }
+.dir .clip { left: 50%; margin-left: -8px; }
+.dir .shot { display: block; height: 360px; overflow: hidden; border: 1px solid var(--rule); background: #0e0d0c; }
+.dir .shot img { width: 100%; display: block; }
+.dir .ex { font: 700 10.5px var(--mono); letter-spacing: .14em; color: var(--ink-2); margin: 14px 0 2px; text-transform: uppercase; }
+.dir h2 { font: 800 26px/1 var(--display); margin: 0 0 8px; letter-spacing: -.01em; }
+.dir p { font-size: 14px; color: var(--ink-2); margin: 0 0 10px; }
+.dir ul { margin: 0 0 14px; padding-left: 18px; font-size: 13.5px; color: var(--ink); }
+.dir ul li { margin: 3px 0; }
+.dir .pc { font: 500 12px/1.5 var(--mono); color: var(--ink-2); border-top: 1px dashed var(--rule); padding-top: 10px; }
+.dir .pc b { color: var(--ink); }
+.dir .open { display: inline-block; margin-top: 12px; font: 700 12px var(--mono); letter-spacing: .1em; text-transform: uppercase; border-bottom: 2px solid var(--stamp); color: var(--stamp); }
+.dir .stamp { position: absolute; right: 18px; top: 392px; z-index: 2; }
+.rules { margin-top: 50px; font: 500 12.5px/1.7 var(--mono); color: var(--muted); max-width: 70em; }
+</style></head><body>
+<div class="wrap" style="padding-top:40px">
+  <span class="k">Design exploration · nothing decided · not live</span>
+  <h1>UnderTheRug<br>as a store</h1>
+  <p class="lead">Three directions in the Case File look. A sells merch. B sells the product itself: plans, lookup packs and scans on one shelf with a cart. C mixes the two into bundles, shown as a product page with the cart open. Pick one, or mix parts of them.</p>
+  <div class="dirs">
+    <div class="paper dir"><span class="clip"></span><span class="stamp sm">Merch</span>
+      <a class="shot" href="a-evidence-locker.html"><img src="a-evidence-locker.jpg" alt="Mockup A"></a>
+      <div class="ex">Direction A</div><h2>The Evidence Locker</h2>
+      <p>A merch shop. Each item sits in an evidence bag with a manila tag. The cart is a property receipt.</p>
+      <ul><li>Tees, hoodie, stickers, notebook, rubber stamp, desk mat</li><li>Drops with stamps: New, Last 12, Sold out</li><li>Paid plans get 15% off merch</li></ul>
+      <div class="pc"><b>For:</b> brand reach, something to post on X, works for people without a plan.<br><b>Against:</b> needs a print-on-demand partner and shipping addresses; small margins; not the core product.</div>
+      <a class="open" href="a-evidence-locker.html">Open mockup →</a></div>
+
+    <div class="paper dir"><span class="clip"></span><span class="stamp sm">Product</span>
+      <a class="shot" href="b-supply-room.html"><img src="b-supply-room.jpg" alt="Mockup B"></a>
+      <div class="ex">Direction B</div><h2>The Supply Room</h2>
+      <p>The site's own offer as a shop. Plans are "badges", and there are add-ons you can stack. The cart is a requisition form paid with Solana Pay.</p>
+      <ul><li>Rookie, Detective and Chief at today's prices</li><li>New one-off items: lookup packs, deep scan, +5 clusters, gift a badge</li><li>Sherlock shown free ("On the house")</li></ul>
+      <div class="pc"><b>For:</b> builds on payments that already work; one-off packs suit people who won't subscribe; no shipping.<br><b>Against:</b> the new items need building and pricing (placeholders here); a busier page than today's /plan.</div>
+      <a class="open" href="b-supply-room.html">Open mockup →</a></div>
+
+    <div class="paper dir"><span class="clip"></span><span class="stamp sm">Hybrid</span>
+      <a class="shot" href="c-case-kit.html"><img src="c-case-kit.jpg" alt="Mockup C"></a>
+      <div class="ex">Direction C</div><h2>Case Kits</h2>
+      <p>Bundles of a plan plus gear, on a product page. The photos are pinned to a cork board. The cart opens as a manila folder.</p>
+      <ul><li>"Detective starter kit": 3 months plus tee, notebook and stickers</li><li>The cart splits what goes live on payment from what ships</li><li>"Linked items" upsell, joined with red yarn</li></ul>
+      <div class="pc"><b>For:</b> lifts the order value; makes a good gift; the merch sells the plan.<br><b>Against:</b> needs everything from A and B; most work to run.</div>
+      <a class="open" href="c-case-kit.html">Open mockup →</a></div>
+  </div>
+  <p class="rules">Owner's rules followed: stamps for status, paperclips not tacks, square notes and swatches, no pill tags, no decorative dots, no white circles. No real names or wallets. Prices on new items and merch are placeholders. Rookie $0, Detective $4.99 and Chief $14.99 are today's prices; SOL amounts assume about $62 per SOL.</p>
+</div>
+<span class="mock-label">UNDERTHERUG · STORE DIRECTIONS</span>
+</body></html>

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "undertherug/verdict.schema.json",
+  "title": "AIVerdict",
+  "description": "Strict AI judge output. Validation also rejects any cited signature absent from the packet and clamps adjustment.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["wallet_class", "link_strength", "confidence", "adjustment", "reasons", "cited_signatures", "concerns"],
+  "properties": {
+    "wallet_class": {"enum": ["personal_trader", "exchange_custodial", "bot_mev", "protocol", "spam_dust", "burner", "unknown"]},
+    "link_strength": {"enum": ["strong", "plausible", "coincidental", "infrastructure_mediated", "insufficient_evidence"]},
+    "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+    "adjustment": {"type": "integer", "minimum": -20, "maximum": 20},
+    "reasons": {"type": "array", "items": {"type": "string"}, "maxItems": 8},
+    "cited_signatures": {"type": "array", "items": {"type": "string"}},
+    "concerns": {"type": "array", "items": {"type": "string"}, "maxItems": 8}
+  }
+}

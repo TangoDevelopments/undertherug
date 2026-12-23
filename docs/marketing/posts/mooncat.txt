@@ -1,0 +1,11 @@
+X teaser (one post + image mooncat.png), 2026-12-11. Passes xdrafts.check (270 chars). Post by hand.
+Facts: runners.sqlite 80+ log (flag 01:03:12 UTC, $141.9k mcap; $797.7k at 03:54 UTC); Jupiter createdAt 01:01:37 UTC.
+The board is admin-only today; owner's plan: open to everyone, free.
+
+Something we've been building to spot the day's runners early.
+
+Overnight it flagged $MOONCAT 2 min after launch at ~$142k. Under 3 hours later: ~$800k.
+
+Coming soon to undertherug.io. Free for everyone.
+
+Evidence, not proof of ownership. Not financial advice.

@@ -1,0 +1,56 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face { font-family: "Cabinet Grotesk"; src: url("CabinetGrotesk-Variable.woff2"); font-weight: 100 900; }
+@font-face { font-family: "Satoshi"; src: url("Satoshi-Variable.woff2"); font-weight: 300 900; }
+* { box-sizing: border-box; margin: 0; }
+html, body { width: 1600px; height: 900px; overflow: hidden; }
+body { background: radial-gradient(1100px 700px at 78% 45%, #1f1233 0%, #0b0a10 55%, #07080a 100%); color: #eeeff1;
+  font-family: "Satoshi", system-ui, sans-serif; padding: 72px 88px; position: relative; }
+.brand { display: flex; align-items: center; gap: 12px; font: 800 30px "Cabinet Grotesk"; letter-spacing: -.5px; }
+.brand i { font-style: normal; color: #9945ff; }
+.tag { position: absolute; top: 84px; right: 88px; font: 700 18px ui-monospace, Menlo, monospace; letter-spacing: 3px;
+  color: #b98bff; text-transform: uppercase; }
+h1 { font: 800 76px/1.02 "Cabinet Grotesk"; letter-spacing: -2px; margin-top: 52px; max-width: 1200px; }
+h1 em { font-style: normal; color: #9945ff; }
+.sub { font-size: 28px; color: #b7bbc4; margin-top: 18px; max-width: 1100px; line-height: 1.35; }
+.foot { position: absolute; bottom: 60px; left: 88px; right: 88px; display: flex; justify-content: space-between;
+  font: 600 18px ui-monospace, Menlo, monospace; letter-spacing: 3px; color: #828793; }
+.panel { background: rgba(22, 25, 32, .78); border: 1px solid rgba(255,255,255,.1); border-radius: 22px; }
+.mono { font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+.purple { color: #9945ff; } .sand { color: #d8b47a; } .ok { color: #3ccf8e; } .muted { color: #828793; }
+
+body { background: #0e0d0c; color: #f1ece2; }
+body::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .07;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.kick { font: 700 18px ui-monospace, Menlo, monospace; letter-spacing: 4px; color: #d8b47a; text-transform: uppercase; margin-top: 46px; }
+h1 { text-transform: uppercase; font-size: 76px; line-height: .92; letter-spacing: -2px; margin-top: 14px; } h1 em { color: #9945ff; }
+.sub { color: #c9c1b3; } .foot { color: #8f877a; }
+.paper { background: #ebe5d8; color: #161411; box-shadow: 0 30px 50px -24px #000; }
+.stampx { display: inline-block; border: 4px solid currentColor; border-radius: 8px; color: #c9a6ff; padding: 12px 18px 10px;
+  font: 800 30px "Cabinet Grotesk"; letter-spacing: 1px; text-transform: uppercase; text-align: center; transform: rotate(-10deg); opacity: .92; }
+.stampx small { display: block; font: 700 14px ui-monospace, Menlo, monospace; letter-spacing: 3px; margin-top: 6px; }
+
+h1 { font-size: 66px; line-height: .98; } .sub { max-width: 620px; font-size: 25px; }
+.c20 { position: absolute; width: 640px; padding: 30px 34px 96px; border-radius: 2px; font-size: 22px; }
+.c20 > b { font: 800 36px "Cabinet Grotesk"; display: block; margin-bottom: 10px; }
+.a20 { right: 90px; top: 92px; transform: rotate(-1.1deg); } .b20 { right: 140px; top: 476px; transform: rotate(.9deg); }
+.t20 { position: absolute; top: -14px; right: 18px; background: #d8b47a; font: 700 15px ui-monospace, Menlo, monospace; letter-spacing: 2px; padding: 4px 9px; }
+.r20 { display: flex; justify-content: space-between; border-bottom: 1px dashed #b9b1a1; padding: 8px 0; }
+.r20 .mono { color: #5f584d; font-size: 18px; } .m20 { margin-top: 12px; color: #5f584d; font-size: 19px; }
+.s20 { position: absolute; right: 30px; bottom: 0px; transform: rotate(-9deg); color: #b3261e; background: rgba(235,229,216,.9); font-size: 27px; }
+.s20.r2 { color: #6f27d6; transform: rotate(7deg); }
+.k20 { position: absolute; left: 88px; top: 600px; width: 520px; font-size: 24px; color: #d9d2c4; }
+.k20 b { display: block; font: 800 96px/1 "Cabinet Grotesk"; color: #c9a6ff; margin-bottom: 8px; }
+</style></head><body>
+<div class="brand"><svg viewBox="0 0 32 32" width="40" height="40"><mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="32" height="32"><rect width="32" height="32" fill="#fff"/><g fill="#000"><circle cx="12" cy="14.6" r="3.3"/><path d="M8.9 13C7.7 11.2 7.8 9.2 8.7 8C9.5 9.8 10.4 11 11.4 11.5Z"/><path d="M15.1 13C16.3 11.2 16.2 9.2 15.3 8C14.5 9.8 13.6 11 12.6 11.5Z"/><path d="M5.5 23.5C5.5 20.2 8.5 19.2 12 19.2S18.5 20.2 18.5 23.5Z"/></g></mask><path fill="#eeeff1" d="M5 7H21L30 16V22A3 3 0 0 1 27 25H5A3 3 0 0 1 2 22V10A3 3 0 0 1 5 7Z" mask="url(#m)"/><path d="M21 7L30 16H21Z" fill="#9945ff"/></svg><span>under<i>the</i>rug</span></div><div class="kick">Fewer false links</div>
+<h1>Not every money trail<br><em>is a side wallet.</em></h1><p class="sub">Strong now needs trading evidence or money moves only one owner makes. Every link still comes with its transactions.</p>
+<div class="paper c20 a20"><span class="t20">EXHIBIT A</span><b>A friend</b>
+  <div class="r20"><span>20 SOL in</span><span class="mono">tx 4kQ…9aZ</span></div>
+  <div class="r20"><span>USDC back, 4 days later</span><span class="mono">tx 7Hn…2pX</span></div>
+  <div class="m20">one payment, one repayment, no trading together</div>
+  <div class="stampx s20">Not strong<small>A PAYMENT, NOT A SIDE WALLET</small></div></div>
+<div class="paper c20 b20"><span class="t20">EXHIBIT B</span><b>A swap pool</b>
+  <div class="r20"><span>Liquidity in, liquidity out</span><span class="mono">Pool 9xP…kD2</span></div>
+  <div class="m20">a program account: no private key</div>
+  <div class="stampx s20 r2">Filtered<small>NOT A WALLET</small></div></div>
+<div class="k20"><b>96/96</b> strong links still hold up on our hand-checked traders</div>
+<div class="foot"><span>UNDERTHERUG.IO</span><span>EVIDENCE, NOT PROOF OF OWNERSHIP</span></div></body></html>

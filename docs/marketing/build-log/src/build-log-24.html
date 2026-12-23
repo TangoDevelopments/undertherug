@@ -1,0 +1,68 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face { font-family: "Cabinet Grotesk"; src: url("CabinetGrotesk-Variable.woff2"); font-weight: 100 900; }
+@font-face { font-family: "Satoshi"; src: url("Satoshi-Variable.woff2"); font-weight: 300 900; }
+* { box-sizing: border-box; margin: 0; }
+html, body { width: 1600px; height: 900px; overflow: hidden; }
+body { background: radial-gradient(1100px 700px at 78% 45%, #1f1233 0%, #0b0a10 55%, #07080a 100%); color: #eeeff1;
+  font-family: "Satoshi", system-ui, sans-serif; padding: 72px 88px; position: relative; }
+.brand { display: flex; align-items: center; gap: 12px; font: 800 30px "Cabinet Grotesk"; letter-spacing: -.5px; }
+.brand i { font-style: normal; color: #9945ff; }
+.tag { position: absolute; top: 84px; right: 88px; font: 700 18px ui-monospace, Menlo, monospace; letter-spacing: 3px;
+  color: #b98bff; text-transform: uppercase; }
+h1 { font: 800 76px/1.02 "Cabinet Grotesk"; letter-spacing: -2px; margin-top: 52px; max-width: 1200px; }
+h1 em { font-style: normal; color: #9945ff; }
+.sub { font-size: 28px; color: #b7bbc4; margin-top: 18px; max-width: 1100px; line-height: 1.35; }
+.foot { position: absolute; bottom: 60px; left: 88px; right: 88px; display: flex; justify-content: space-between;
+  font: 600 18px ui-monospace, Menlo, monospace; letter-spacing: 3px; color: #828793; }
+.panel { background: rgba(22, 25, 32, .78); border: 1px solid rgba(255,255,255,.1); border-radius: 22px; }
+.mono { font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+.purple { color: #9945ff; } .sand { color: #d8b47a; } .ok { color: #3ccf8e; } .muted { color: #828793; }
+
+body { background: #0e0d0c; color: #f1ece2; }
+body::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .07;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.kick { font: 700 18px ui-monospace, Menlo, monospace; letter-spacing: 4px; color: #d8b47a; text-transform: uppercase; margin-top: 46px; }
+h1 { text-transform: uppercase; font-size: 76px; line-height: .92; letter-spacing: -2px; margin-top: 14px; } h1 em { color: #9945ff; }
+.sub { color: #c9c1b3; } .foot { color: #8f877a; }
+.paper { background: #ebe5d8; color: #161411; box-shadow: 0 30px 50px -24px #000; }
+.stampx { display: inline-block; border: 4px solid currentColor; border-radius: 8px; color: #c9a6ff; padding: 12px 18px 10px;
+  font: 800 30px "Cabinet Grotesk"; letter-spacing: 1px; text-transform: uppercase; text-align: center; transform: rotate(-10deg); opacity: .92; }
+.stampx small { display: block; font: 700 14px ui-monospace, Menlo, monospace; letter-spacing: 3px; margin-top: 6px; }
+
+h1 { font-size: 70px; line-height: .98; } .sub { max-width: 620px; font-size: 24px; }
+.t24 { position: absolute; top: -14px; right: 18px; background: #d8b47a; font: 700 15px ui-monospace, Menlo, monospace; letter-spacing: 2px; padding: 4px 9px; }
+.mono { font-family: ui-monospace, Menlo, monospace; }
+.slip24 { position: absolute; left: 88px; top: 540px; width: 520px; padding: 26px 30px 22px; border-radius: 2px; font-size: 21px; transform: rotate(-1.2deg); opacity: .92; }
+.slip24 > b { font: 800 30px "Cabinet Grotesk"; display: block; } .m24 { color: #5f584d; margin-top: 6px; }
+.slip24::after { content: "sent for review →"; position: absolute; right: -2px; bottom: -40px; color: #d8b47a; font: 700 15px ui-monospace, Menlo, monospace; letter-spacing: 1.5px; text-transform: uppercase; }
+.memo24 { position: absolute; right: 90px; top: 70px; width: 720px; padding: 34px 40px 40px; border-radius: 2px; font-size: 22px; transform: rotate(.7deg); }
+.h24 { font: 800 44px "Cabinet Grotesk"; color: #161411; } .q24 { color: #8a6428; font: 700 15px ui-monospace, Menlo, monospace; letter-spacing: 1.5px; text-transform: uppercase; margin: 6px 0 14px; }
+.r24 { margin: 0 0 14px 24px; padding: 0; color: #161411; } .r24 li { padding: 7px 0; border-bottom: 1px dashed #b9b1a1; }
+.c24 { display: flex; gap: 16px; align-items: center; color: #5f584d; font-size: 20px; } .c24 .mono { color: #6f27d6; border-bottom: 2px solid #6f27d6; }
+.d24 { color: #5f584d; font-style: italic; margin-top: 12px; font-size: 20px; }
+.v24 { display: flex; justify-content: space-between; align-items: baseline; margin-top: 18px; padding-top: 12px; border-top: 2px solid #161411; width: 330px; }
+.v24 span { color: #5f584d; } .v24 b { font: 800 34px "Cabinet Grotesk"; } .v24 i { font-style: normal; color: #6f27d6; }
+.s24 { position: absolute; right: 34px; bottom: 26px; transform: rotate(-8deg); color: #6f27d6; background: rgba(235,229,216,.9); font-size: 34px; }
+.rule24 { position: absolute; right: 90px; top: 580px; width: 720px; display: grid; grid-template-columns: 150px 1fr 1fr 1fr; gap: 22px; align-items: stretch; color: #d9d2c4; font-size: 18px; }
+.rule24 b { color: #d8b47a; font: 700 14px ui-monospace, Menlo, monospace; letter-spacing: 1.5px; text-transform: uppercase; flex: none; width: 150px; }
+.rule24 div { border-left: 2px solid #6f27d6; padding: 4px 0 4px 10px; } .rule24 b { align-self: center; }
+</style></head><body>
+<div class="brand"><svg viewBox="0 0 32 32" width="40" height="40"><mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="32" height="32"><rect width="32" height="32" fill="#fff"/><g fill="#000"><circle cx="12" cy="14.6" r="3.3"/><path d="M8.9 13C7.7 11.2 7.8 9.2 8.7 8C9.5 9.8 10.4 11 11.4 11.5Z"/><path d="M15.1 13C16.3 11.2 16.2 9.2 15.3 8C14.5 9.8 13.6 11 12.6 11.5Z"/><path d="M5.5 23.5C5.5 20.2 8.5 19.2 12 19.2S18.5 20.2 18.5 23.5Z"/></g></mask><path fill="#eeeff1" d="M5 7H21L30 16V22A3 3 0 0 1 27 25H5A3 3 0 0 1 2 22V10A3 3 0 0 1 5 7Z" mask="url(#m)"/><path d="M21 7L30 16H21Z" fill="#9945ff"/></svg><span>under<i>the</i>rug</span></div><div class="kick">AI second opinion</div>
+<h1>Possible link?<br><em>AI takes a look.</em></h1><p class="sub">Every possible link gets an AI review of its evidence. It can move a wallet one step up or down, never add one, and must cite the transactions it relied on.</p>
+<div class="paper slip24"><span class="t24">EXHIBIT</span><b>Wallet <span class="mono">AbC1…xYz9</span></b>
+  <div class="m24">Script score 59 · Possible link</div></div>
+<div class="paper memo24"><span class="t24">AI REVIEW</span>
+  <div class="h24">Second opinion</div>
+  <div class="q24">Read: the evidence packet only</div>
+  <ol class="r24">
+    <li>Funded fresh by the trader, 7 SOL</li>
+    <li>Sent 14 SOL back two days later</li>
+    <li>Money went both ways, not a one-off payment</li>
+  </ol>
+  <div class="c24"><span>Cites</span><span class="mono">tx 5kQ…</span><span class="mono">tx 2CW…</span></div>
+  <div class="d24">Doubt: no trading in sync seen</div>
+  <div class="v24"><span>Score</span><b>59 <i>+6</i> = 65</b></div>
+  <div class="stampx s24">AI: up<small>POSSIBLE TO STRONG</small></div></div>
+<div class="rule24"><b>The rules it works under</b>
+  <div>One step up or down, at most</div><div>Never adds a wallet</div><div>No cited transaction, no change</div></div>
+<div class="foot"><span>UNDERTHERUG.IO</span><span>EVIDENCE, NOT PROOF OF OWNERSHIP</span></div></body></html>

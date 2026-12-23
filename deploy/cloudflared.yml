@@ -1,0 +1,12 @@
+# Cloudflare Tunnel: the server opens no inbound ports; Cloudflare serves HTTPS for undertherug.io and forwards
+# to the app on 127.0.0.1. Created by `cloudflared tunnel create undertherug` (see DEPLOY.md); goes in
+# /etc/cloudflared/config.yml.
+tunnel: undertherug
+credentials-file: /etc/cloudflared/undertherug.json
+ingress:
+  - hostname: undertherug.io
+    service: http://127.0.0.1:8765
+    originRequest:
+      # the app checks that sign-ins and lookups come from its own site (Origin vs Host), so pass the real name
+      httpHostHeader: undertherug.io
+  - service: http_status:404
